@@ -1,0 +1,18 @@
+[
+  {
+    "case": "equal-wrong-confirmed-tip",
+    "manifest_sha256": "1de73620c47a06c3672adc9c1bf3abc2486ac1ead053e6d5830b455a63d9e113",
+    "manifest_exit": 0,
+    "verifier_exit": 0,
+    "verifier_stdout": "PASS_DAEMON_RESTORE_RECEIPT_RECONCILIATION",
+    "verifier_stderr_tail": ""
+  },
+  {
+    "case": "event-state-only",
+    "manifest_sha256": "3a89fba638941be95cfadbccc78b8cd97047da1e7c47a247ad05d4f8d69650c6",
+    "manifest_exit": 0,
+    "verifier_exit": 1,
+    "verifier_stdout": "",
+    "verifier_stderr_tail": "AssertionError: final tip/confirmed event mismatch"
+  }
+]
