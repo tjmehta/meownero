@@ -1,0 +1,93 @@
+--- candidate/transaction_tests.cpp
++++ qa/probe.cpp
+@@ -84,6 +84,26 @@
+     proof.back() ^= 1;
+     require(!verify(proof, anchor.layers), "boundary_corrupt_proof");
+ 
++    auto changed_message = message;
++    reinterpret_cast<unsigned char*>(&changed_message)[0] ^= 1;
++    require(!vanguard::verify(changed_message, rv.p.fcmp_pp, anchor.layers, anchor, pseudo_outs, images),
++      "qa.changed_message_rejected");
++    auto changed_images = images;
++    const auto other_image = rct::rct2ki(rct::G);
++    changed_images.front() = other_image;
++    require(!vanguard::verify(message, rv.p.fcmp_pp, anchor.layers, anchor, pseudo_outs, changed_images),
++      "qa.changed_key_image_rejected");
++    auto changed_pseudo = pseudo_outs;
++    changed_pseudo.front() = rct::rct2pt(rct::G);
++    require(!vanguard::verify(message, rv.p.fcmp_pp, anchor.layers, anchor, changed_pseudo, images),
++      "qa.changed_pseudo_output_rejected");
++    auto changed_anchor = anchor;
++    reinterpret_cast<unsigned char*>(&changed_anchor.root)[0] ^= 1;
++    require(!vanguard::verify(message, rv.p.fcmp_pp, anchor.layers, changed_anchor, pseudo_outs, images),
++      "qa.changed_root_rejected");
++    require(verify(rv.p.fcmp_pp, anchor.layers), "qa.boundary_control_after_binding_probes");
++    require(!c.get_blockchain_storage().have_tx_keyimges_as_spent(tx), "qa.input_initially_unspent");
++
+     const auto valid_blob = t_serializable_object_to_blob(tx);
+     require(!valid_blob.empty(), "serialize_valid_transaction");
+     save("valid.tx.bin", valid_blob);
+@@ -95,19 +115,29 @@
+                  << "anchor_layers\t" << anchor.layers << '\n';
+ 
+     const auto reject = [&](const std::string& name, const blobdata& blob, bool parses) {
++      LOG_PRINT_L0("QA rejection begin " << name);
+       save(name + ".tx.bin", blob);
+       transaction parsed{};
+       crypto::hash id{};
+       tx_verification_context tvc{};
+       const bool parsed_ok = parse_and_validate_tx_from_blob(blob, parsed, id);
++      observations << name << ".parsed\t" << parsed_ok << '\n';
+       require(parsed_ok == parses, name + ".parse");
+       if (parsed_ok)
+       {
+         const bool accepted = c.handle_incoming_tx(blob, parsed, id, tvc, relay_method::fluff, false);
++        observations << name << ".accepted\t" << accepted << '\n'
++                     << name << ".verification_failed\t" << tvc.m_verifivation_failed << '\n';
+         require(!accepted && tvc.m_verifivation_failed && !c.pool_has_tx(id), name + ".core_reject");
+       }
+       require(c.get_pool_transactions_count() == 0 && c.get_current_blockchain_height() == height &&
+         c.get_tail_id() == tip, name + ".state_unchanged");
++      crypto::ec_point root_after{};
++      require(db.get_tree_root_at_blk_idx(tx.rct_signatures.p.reference_block, root_after) == anchor.layers &&
++        root_after == anchor.root, name + ".qa_db_anchor_unchanged");
++      require(!c.get_blockchain_storage().have_tx_keyimges_as_spent(tx), name + ".qa_input_unspent");
++      if (parsed_ok) require(!c.get_blockchain_storage().have_tx(id), name + ".qa_absent_from_chain");
++      LOG_PRINT_L0("QA rejection end " << name);
+     };
+     reject("blob_suffix", valid_blob + char(0), false);
+     reject("blob_truncated", valid_blob.substr(0, valid_blob.size() - 1), false);
+@@ -136,6 +166,24 @@
+     ++bad.rct_signatures.p.n_tree_layers;
+     bad.rct_signatures.p.fcmp_pp.resize(fcmp_pp::fcmp_pp_proof_len(bad.vin.size(), bad.rct_signatures.p.n_tree_layers));
+     reject_tx("wrong_depth_exact_size", bad);
++    bad = tx;
++    bad.rct_signatures.p.fcmp_pp.front() ^= 1;
++    reject_tx("qa_proof_prefix_corrupt", bad);
++    bad = tx;
++    bad.rct_signatures.p.fcmp_pp.at(FCMP_PP_INPUT_TUPLE_SIZE_V1) ^= 1;
++    reject_tx("qa_sal_corrupt", bad);
++    bad = tx;
++    boost::get<txin_to_key>(bad.vin.front()).k_image = other_image;
++    reject_tx("qa_key_image_substituted", bad);
++    bad = tx;
++    bad.rct_signatures.p.pseudoOuts.front() = rct::G;
++    reject_tx("qa_pseudo_output_substituted", bad);
++    bad = tx;
++    bad.rct_signatures.outPk.front().mask = rct::G;
++    reject_tx("qa_output_commitment_substituted", bad);
++    bad = tx;
++    bad.rct_signatures.p.reference_block = 1;
++    reject_tx("qa_prefork_reference", bad);
+     require(verify(rv.p.fcmp_pp, anchor.layers), "boundary_valid_after_rejections");
+     return true;
+   }
+@@ -175,7 +223,7 @@
+     tools::on_startup();
+     tools::set_max_concurrency(2);
+     mlog_configure("core.log", false);
+-    mlog_set_log_level(0);
++    mlog_set_log_level(1);
+     const auto start = std::chrono::steady_clock::now();
+     std::vector<test_event_entry> events;
+     require(gen_fcmp_pp_tx_from_bpp{}.generate(events), "generate_wallet_transaction_and_chain");

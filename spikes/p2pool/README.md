@@ -1,4 +1,55 @@
-# P2Pool compatibility gate (local spike)
+# Local P2Pool work
+
+## TJS-187 full executable profile port (September 20)
+
+The selected 9-MEOW/90-second local profile is implemented in
+[`meownero-local.patch`](meownero-local.patch), against the exact upstream and
+dependency revisions in [`full-source-lock.json`](full-source-lock.json).
+Implementation evidence and remaining acceptance work are recorded in
+[`f4-port-tjs187-2026-09-20.md`](../../research/f4-port-tjs187-2026-09-20.md).
+This experiment has not passed independent review or QA and is not a public
+pool configuration. The historical compatibility evidence below is preserved.
+
+```sh
+python3 spikes/p2pool/prepare-local.py build/YOUR_NEW_SOURCE_DIRECTORY
+bash spikes/p2pool/build-local.sh build/YOUR_NEW_SOURCE_DIRECTORY/source build/YOUR_NEW_BUILD_RECEIPTS
+bash spikes/p2pool/test-local.sh \
+  build/YOUR_NEW_SOURCE_DIRECTORY/source \
+  build/repro-selected-20260918/selected-9-90/first/source \
+  build/YOUR_NEW_TEST_RECEIPTS 1200
+```
+
+Preparation fetches public pinned sources. Build and integration use the existing
+immutable builder image, shared heavy lock, >=5 GiB available RAM, 4 GiB memory
+with no swap, two CPUs, no container network and no published ports. Build uses
+one compiler job. The test daemon must match the accepted selected binary hash.
+Test wallets live only in a private tmpfs; process cleanup destroys their keys.
+The default zero-second invocation is startup-only; a nonzero mining limit runs
+the asserted payout lifecycle and can fail if the bounded proof-of-work budget
+is insufficient. The mining limit covers shared-coinbase discovery; the wrapper
+adds a 3600-second wall-clock allowance for reconnect and wallet confirmation
+work. Each confirmation has a 1200-second/five-million-nonce ceiling. Both mining
+workers remain within the same two-CPU cap. No fixed-difficulty daemon mode is
+used. Confirmation mining
+uses explicitly recorded future timestamps allowed by the unchanged daemon.
+
+`test-profile.py SOURCE OUTPUT` compiles exact source slices for reward penalty
+and bootstrap-header lookup checks. Its container and wakeup fixtures do not
+prove thread safety, transport or consensus validation. `test-local.py` executes
+the actual linked pool, daemon, wallets and RandomX miners for those integration
+paths. `--full-validation` is mandatory in this harness. The actual pool binary
+links upstream curve/torsion checks; the historical sliced decoder below does
+not describe this executable.
+
+The v2 local sharechain identity includes a bootstrap payout rule: until the
+first nonzero RandomX seed height, PPLNS uses twice the difficulty of the exact
+previous mainchain block. Only an RPC header matching hash and expected height
+supplies this value. Missing headers leave shares pending. Above that boundary,
+the existing seed-height rule applies. This changes pool payout accounting and
+requires independent security review, including fork/reorg and epoch-boundary
+behavior; it does not change daemon consensus or the minimum valid share work.
+
+## Historical compatibility gate
 
 **Blocked for Meownero pool onboarding. No working pool is claimed.** Current
 P2Pool needs changes to its address serialization, subsidy construction and

@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "scope": "Execute exact profile reward and header-cache routines in a bounded C++ fixture.\n\nThis is a source-slice unit test. Hash/difficulty containers and async wakeups\nare fixtures, not a test of concurrency, RPC transport, PoW or share validation.\nThe full integration runner covers those paths with actual pool processes.\n",
+  "source_sha256": {
+    "block_template.cpp": "007800c500dd33026305689c4c035f7752ea69948741c3c64c4d3d8c0150e3c0",
+    "common.h": "7861d6a54e318105923bbcae52db95b945bc81c152859438ed4361a47353ed3e",
+    "meownero.h": "cb947feecc86d67fb0bb097de98ff77010fa97d714bb45577b3edf6949f3d924",
+    "p2pool.cpp": "7a4df9e8e3ada926a9b54205cbf9b4db26595ec5675d5a884c358df27635359a"
+  },
+  "output": "PASS: exact-hash fork/height lookup, unknown and zero-work refusal, request bounds; 120 penalty vectors and overflow guards\n"
+}

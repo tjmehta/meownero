@@ -1,0 +1,17 @@
+{
+  "upstream": {
+    "head": "e151643c5269c83bf24a83b2548e2493876026b2\n",
+    "tracked_diff": "diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt\nindex a226678a5..0b55b92ca 100644\n--- a/tests/CMakeLists.txt\n+++ b/tests/CMakeLists.txt\n@@ -137,3 +137,5 @@ set(enabled_tests\n \n add_custom_target(tests DEPENDS enabled_tests)\n set_property(TARGET tests PROPERTY FOLDER \"${folder}\")\n+add_subdirectory(vanguard)\n+add_subdirectory(vanguard_boundary)\n",
+    "submodules": " 52eb8108c5bdec04579160ae17225d66034bd723 external/gtest (release-1.8.0-3544-g52eb8108)\n 420ccc2f5012ee1f8e02c1976e89620e1b0959f6 external/mx25519 (remotes/origin/backup-inv-15-g420ccc2)\n aaafe71322df6602c21a5c72937ac284724ae561 external/randomx (v2.0.1)\n 24b5e7a8b27f42fa16b96fc70aade9106cf7102f external/rapidjson (v1.1.0-763-g24b5e7a8)\n-ba96d0b1161f540656efdaed035b3c062b60e006 external/rapidjson/thirdparty/gtest\n e887b2fb4bfcfcc454b2005472ad1df6f2191f52 external/supercop (remotes/origin/monero)\n"
+  },
+  "oxide": {
+    "head": "31c26d96eaadbba910ffe3613ad8b4cf9c598a93\n",
+    "tracked_diff": "",
+    "submodules": ""
+  },
+  "candidate": {
+    "head": "5c2a031ba075028b30899366676e853173208fcd\n",
+    "tracked_diff": "",
+    "submodules": ""
+  }
+}

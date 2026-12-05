@@ -1,0 +1,697 @@
+
+FILE src/fcmp_pp/fcmp_pp_rust/src/lib.rs
+958: pub extern "C" fn membership_proof_size(n_inputs: usize, n_tree_layers: usize) -> usize {
+959:     Fcmp::<Curves>::proof_size(n_inputs, n_tree_layers)
+960: }
+961: 
+962: #[no_mangle]
+963: pub extern "C" fn fcmp_pp_proof_size(n_inputs: usize, n_tree_layers: usize) -> usize {
+964:     FcmpPlusPlus::proof_size(n_inputs, n_tree_layers)
+965: }
+966: 
+967: pub struct FcmpPpVerifyInput {
+968:     fcmp_pp: FcmpPlusPlus,
+969:     tree_root: TreeRoot<Selene, Helios>,
+970:     n_tree_layers: usize,
+980: pub unsafe extern "C" fn fcmp_pp_verify_input_new(
+981:     signable_tx_hash: *const u8,
+982:     proof: *const u8,
+983:     proof_len: usize,
+984:     n_tree_layers: usize,
+985:     tree_root: *const TreeRoot<Selene, Helios>,
+986:     pseudo_outs: Slice<*const u8>,
+987:     key_images: Slice<*const u8>,
+988:     fcmp_pp_verify_input_out: *mut *mut FcmpPpVerifyInput,
+989: ) -> c_int {
+990:     if fcmp_pp_verify_input_out.is_null() {
+991:         return -1;
+992:     }
+993: 
+994:     // Early checks
+995:     let n_inputs = pseudo_outs.len;
+996:     if n_inputs == 0 {
+997:         return -2;
+998:     }
+999:     if n_inputs != key_images.len {
+1000:         return -3;
+1001:     }
+1002:     debug_assert_eq!(proof_len, fcmp_pp_proof_size(n_inputs, n_tree_layers));
+1003: 
+1004:     let Ok(signable_tx_hash) = hash_array_from_bytes(signable_tx_hash) else {
+1005:         return -4;
+1006:     };
+1007: 
+1008:     let mut proof: &[u8] = unsafe { core::slice::from_raw_parts(proof, proof_len) };
+1009: 
+1010:     // 32 byte pseudo outs
+1011:     let pseudo_outs: &[*const u8] = pseudo_outs.into();
+1012:     let pseudo_outs: Vec<[u8; 32]> = pseudo_outs
+1013:         .iter()
+1014:         .map(|&x| {
+1015:             let x = unsafe { core::slice::from_raw_parts(x, 32) };
+1016:             let mut pseudo_out = [0u8; 32];
+1017:             pseudo_out.copy_from_slice(x);
+1018:             pseudo_out
+1019:         })
+1020:         .collect();
+1021: 
+1022:     // Read the FCMP++ proof
+1023:     let Ok(fcmp_plus_plus) = FcmpPlusPlus::read(&pseudo_outs, n_tree_layers, &mut proof) else {
+1024:         return -5;
+1025:     };
+1026: 
+1027:     let tree_root: TreeRoot<Selene, Helios> = unsafe { *tree_root };
+1028: 
+1029:     // Collect de-compressed key images into a Vec
+1030:     let key_images_slice: &[*const u8] = key_images.into();
+1031:     let mut key_images = Vec::with_capacity(key_images_slice.len());
+1032:     for compressed_ki in key_images_slice {
+1033:         let Ok(key_image) = ed25519_point_from_bytes(*compressed_ki) else {
+1034:             return -6;
+1035:         };
+1036:         key_images.push(key_image);
+1037:     }
+1038: 
+1039:     let fcmp_pp_verify_input = FcmpPpVerifyInput {
+1040:         fcmp_pp: fcmp_plus_plus,
+1041:         tree_root,
+1042:         n_tree_layers,
+1043:         signable_tx_hash,
+1044:         key_images,
+1045:     };
+1092: 
+1093:     ed_verifier.verify_vartime()
+1094: }
+1095: 
+1096: /// # Safety
+1097: ///
+1098: /// This function assumes that each element of inputs is heap allocated via a
+1099: /// CResult, [fcmp_proof, fcmp_proof+fcmp_proof_len) is a valid readable range
+1100: #[no_mangle]
+1101: #[allow(non_snake_case)]
+1102: pub unsafe extern "C" fn fcmp_pp_verify_membership(
+1103:     inputs: Slice<[u8; 4 * 32]>,
+1104:     tree_root: *const TreeRoot<Selene, Helios>,
+1105:     n_tree_layers: usize,
+1106:     fcmp_proof: *const u8,
+1107:     fcmp_proof_len: usize,
+1108: ) -> bool {
+1109:     let inputs: &[[u8; 4 * 32]] = inputs.into();
+1110:     let Ok(inputs) = inputs
+1111:         .iter()
+1112:         .map(|i| {
+1113:             let i = input_from_bytes(i.as_slice())?;
+1114: 
+1115:             let O_tilde = Ed25519::read_G(&mut i.O_tilde().as_slice())?;
+1116:             let I_tilde = Ed25519::read_G(&mut i.I_tilde().as_slice())?;
+1117:             let R = Ed25519::read_G(&mut i.R().as_slice())?;
+1118:             let C_tilde = Ed25519::read_G(&mut i.C_tilde().as_slice())?;
+1119: 
+1120:             fcmps::Input::new(O_tilde, I_tilde, R, C_tilde)
+1121:         })
+1122:         .collect::<Result<Vec<_>, _>>()
+1123:     else {
+1124:         return false;
+1125:     };
+1126: 
+1127:     let mut fcmp_proof_buf = core::slice::from_raw_parts(fcmp_proof, fcmp_proof_len);
+1128:     let fcmp = match Fcmp::read(&mut fcmp_proof_buf, inputs.len(), n_tree_layers) {
+1129:         Ok(p) => p,
+1130:         Err(_) => return false,
+1131:     };
+1132: 
+1133:     let mut c1_verifier = generalized_bulletproofs::Generators::batch_verifier();
+1134:     let mut c2_verifier = generalized_bulletproofs::Generators::batch_verifier();
+1135: 
+1136:     match fcmp.verify(
+1137:         &mut OsRng,
+1138:         &mut c1_verifier,
+1139:         &mut c2_verifier,
+1140:         &*FCMP_PARAMS,
+1141:         *tree_root,
+1142:         n_tree_layers,
+1143:         &inputs,
+1144:     ) {
+1145:         Ok(()) => {
+
+FILE src/fcmp_pp/fcmp_pp_types.cpp
+175:     ::destroy_fcmp_pp_verify_input(p);
+176: }
+177: 
+178: FcmpPpVerifyInput fcmp_pp_verify_input_new(const crypto::hash &signable_tx_hash,
+179:         const fcmp_pp::FcmpPpProof &fcmp_pp_proof,
+180:         const std::size_t n_tree_layers,
+181:         const fcmp_pp::TreeRootShared &tree_root,
+182:         const std::vector<crypto::ec_point> &pseudo_outs,
+183:         const std::vector<crypto::key_image> &key_images)
+184: {
+185:     // Cast pseudo outs to vector of const uint8_t*
+186:     std::vector<const uint8_t *> pseudo_outs_ptrs;
+187:     pseudo_outs_ptrs.reserve(pseudo_outs.size());
+188:     for (const auto &po : pseudo_outs)
+189:         pseudo_outs_ptrs.emplace_back((const uint8_t *)&po);
+190: 
+191:     // Cast key images to vector const uint8_t*
+192:     std::vector<const uint8_t *> key_images_ptrs;
+193:     key_images_ptrs.reserve(key_images.size());
+194:     for (const auto &ki : key_images)
+195:         key_images_ptrs.emplace_back((const uint8_t *)&ki.data);
+196: 
+197:     FcmpPpVerifyInputUnsafe *raw_ptr;
+198:     int r = ::fcmp_pp_verify_input_new(
+199:             reinterpret_cast<const uint8_t*>(&signable_tx_hash),
+200:             fcmp_pp_proof.data(),
+201:             fcmp_pp_proof.size(),
+202:             n_tree_layers,
+203:             tree_root.get(),
+204:             {pseudo_outs_ptrs.data(), pseudo_outs_ptrs.size()},
+205:             {key_images_ptrs.data(), key_images_ptrs.size()},
+206:             &raw_ptr
+207:         );
+208:     CHECK_FFI_RES;
+209: 
+210:     return FcmpPpVerifyInput(raw_ptr);
+211: }
+212: //----------------------------------------------------------------------------------------------------------------------
+213: //----------------------------------------------------------------------------------------------------------------------
+214: std::size_t membership_proof_len(const std::size_t n_inputs, const uint8_t n_layers)
+215: {
+216:     CHECK_AND_ASSERT_THROW_MES(n_inputs > 0, "n_inputs must be >0");
+217:     CHECK_AND_ASSERT_THROW_MES(n_layers > 0, "n_layers must be >0");
+218:     CHECK_AND_ASSERT_THROW_MES(n_inputs <= FCMP_PLUS_PLUS_MAX_INPUTS, "n_inputs must be <= FCMP_PLUS_PLUS_MAX_INPUTS");
+219:     CHECK_AND_ASSERT_THROW_MES(n_layers <= FCMP_PLUS_PLUS_MAX_LAYERS, "n_layers must be <= FCMP_PLUS_PLUS_MAX_LAYERS");
+220: 
+221:     return ::membership_proof_size(n_inputs, n_layers);
+222: };
+223: 
+224: std::size_t fcmp_pp_proof_len(const std::size_t n_inputs, const uint8_t n_layers)
+225: {
+226:     // https://github.com/monero-oxide/monero-oxide/blob/0d6f5e840ad1f955e4e4dec00c5165f134815b15/monero-oxide/ringct/fcmp%2B%2B/src/lib.rs#L188
+227:     return membership_proof_len(n_inputs, n_layers)
+228:         + (n_inputs * (FCMP_PP_INPUT_TUPLE_SIZE_V1 + FCMP_PP_SAL_PROOF_SIZE_V1));
+229: };
+230: //----------------------------------------------------------------------------------------------------------------------
+231: fcmp_pp::FcmpPpProof fcmp_pp_proof_from_parts_v1(
+235:     const std::uint8_t n_tree_layers)
+236: {
+237:     const size_t n_inputs = rerandomized_outputs.size();
+238:     CHECK_AND_ASSERT_THROW_MES(sal_proofs.size() == n_inputs,
+239:         "fcmp_pp_proof_from_parts_v1: wrong number of sal_proofs");
+240:     for (const fcmp_pp::FcmpPpSalProof &sal_proof : sal_proofs)
+241:         CHECK_AND_ASSERT_THROW_MES(sal_proof.size() == FCMP_PP_SAL_PROOF_SIZE_V1,
+242:         "fcmp_pp_proof_from_parts_v1: sal proof is incorrect size");
+243:     CHECK_AND_ASSERT_THROW_MES(membership_proof.size() == fcmp_pp::membership_proof_len(n_inputs, n_tree_layers),
+244:         "fcmp_pp_proof_from_parts_v1: membership proof is incorrect size");
+245:     const size_t actual_proof_size = membership_proof.size() +
+246:         (FCMP_PP_INPUT_TUPLE_SIZE_V1 + FCMP_PP_SAL_PROOF_SIZE_V1) * n_inputs;
+247:     CHECK_AND_ASSERT_THROW_MES(actual_proof_size == fcmp_pp::fcmp_pp_proof_len(n_inputs, n_tree_layers),
+248:         "fcmp_pp_proof_from_parts_v1: bug: bad length calculation");
+249: 
+250:     // build FCMP++ from FCMP and SA/L parts
+251:     fcmp_pp::FcmpPpProof proof_bytes;
+252:     proof_bytes.reserve(actual_proof_size);
+253:     for (size_t i = 0; i < n_inputs; ++i)
+254:     {
+255:         const FcmpInputCompressed &input = rerandomized_outputs.at(i).input;
+256:         const fcmp_pp::FcmpPpSalProof &sal_proof = sal_proofs.at(i);
+257: 
+258:         // append O~, I~, R                                  (C_tilde not included)
+259:         proof_bytes.insert(proof_bytes.end(), input.O_tilde, input.C_tilde);
+260:         // append SAL proof
+261:         proof_bytes.insert(proof_bytes.end(), sal_proof.cbegin(), sal_proof.cend());
+262:     }
+263:     // append membership proof
+264:     proof_bytes.insert(proof_bytes.end(), membership_proof.cbegin(), membership_proof.cend());
+265: 
+266:     CHECK_AND_ASSERT_THROW_MES(proof_bytes.size() == actual_proof_size,
+267:         "fcmp_pp_proof_from_parts_v1: bug: bad proof building");
+268: 
+269:     return proof_bytes;
+270: }
+271: //----------------------------------------------------------------------------------------------------------------------
+272: void fcmp_pp_parts_from_proof_v1(
+273:     const fcmp_pp::FcmpPpProof &proof_bytes,
+274:     const std::vector<crypto::ec_point> &pseudo_outs,
+275:     const std::uint8_t n_tree_layers,
+276:     fcmp_pp::FcmpMembershipProof &membership_proof_out,
+277:     std::vector<fcmp_pp::FcmpPpSalProof> &sal_proofs_out,
+278:     std::vector<FcmpInputCompressed> &fcmp_raw_inputs_out)
+279: {
+280:     const size_t n_inputs = pseudo_outs.size();
+281:     CHECK_AND_ASSERT_THROW_MES(proof_bytes.size() == fcmp_pp::fcmp_pp_proof_len(n_inputs, n_tree_layers),
+282:         "fcmp_pp_proof_from_parts_v1: bug: bad length calculation");
+283:     const std::size_t membership_proof_len = fcmp_pp::membership_proof_len(n_inputs, n_tree_layers);
+284: 
+285:     // Copy the membership proof
+286:     CHECK_AND_ASSERT_THROW_MES(proof_bytes.size() > membership_proof_len,
+287:         "fcmp_pp_parts_from_proof_v1: unexpected proof_bytes.size() <= membership_proof_len");
+288:     size_t proof_bytes_idx = proof_bytes.size() - membership_proof_len;
+289:     membership_proof_out = fcmp_pp::FcmpMembershipProof(proof_bytes.begin() + proof_bytes_idx, proof_bytes.end());
+290:     CHECK_AND_ASSERT_THROW_MES(membership_proof_out.size() == membership_proof_len,
+
+FILE src/fcmp_pp/curve_trees.cpp
+1814: //----------------------------------------------------------------------------------------------------------------------
+1815: template<>
+1816: TreeRootShared CurveTrees<Selene, Helios>::get_tree_root_from_bytes(const std::size_t n_layers,
+1817:     const crypto::ec_point &tree_root) const
+1818: {
+1819:     if (n_layers == 0)
+1820:         return nullptr;
+1821: 
+1822:     if ((n_layers % 2) == 0)
+1823:         return fcmp_pp::helios_tree_root(m_c2->from_bytes(tree_root));
+1824:     else
+1825:         return fcmp_pp::selene_tree_root(m_c1->from_bytes(tree_root));
+1826: }
+1827: //----------------------------------------------------------------------------------------------------------------------
+1828: template<>
+1829: CurveTrees<Selene, Helios>::PathForProof CurveTrees<Selene, Helios>::path_for_proof(
+1830:     const CurveTrees<Selene, Helios>::Path &path,
+
+FILE src/cryptonote_core/tx_pool.cpp
+250:       }
+251:     }
+252: 
+253:     // Do more expensive verification after plausible no-drop offenses
+254:     if (version != nic_verified_hf_version && !cryptonote::ver_non_input_consensus(tx, tvc, version))
+255:     {
+256:       LOG_PRINT_L1("transaction " << id << " failed non-input consensus rule checks");
+257:       tvc.m_verifivation_failed = true; // should already be set, but just in case
+258:       return false;
+259:     }
+260: 
+261:     // assume failure during verification steps until success is certain
+262:     tvc.m_verifivation_failed = true;
+263: 
+264:     time_t receive_time = time(nullptr);
+265: 
+266:     crypto::hash max_used_block_id = null_hash;
+267:     uint64_t max_used_block_height = 0;
+268:     cryptonote::txpool_tx_meta_t meta{};
+269:     meta.valid_input_verification_id = valid_input_verification_id;
+270:     const bool ch_inp_res = check_tx_inputs([&tx]()->cryptonote::transaction&{ return tx; }, id,
+271:       meta.valid_input_verification_id, max_used_block_height, max_used_block_id, tvc, kept_by_block);
+272:     if(!ch_inp_res)
+
+FILE src/cryptonote_core/tx_verification_utils.cpp
+287: static bool is_canonical_fcmp_plus_plus_layout(const uint64_t reference_block, const uint8_t n_tree_layers, const std::size_t n_inputs, const std::size_t n_outputs, const fcmp_pp::FcmpPpProof &proof)
+288: {
+289:     // Must have non-0 reference block since tree does not have elems at genesis
+290:     if (reference_block == 0)
+291:         return false;
+292:     // Tree must have layers if FCMP++ is included
+293:     if (n_tree_layers == 0 || n_tree_layers > FCMP_PLUS_PLUS_MAX_LAYERS)
+294:         return false;
+295:     if (n_inputs == 0 || n_inputs > FCMP_PLUS_PLUS_MAX_INPUTS)
+296:         return false;
+297:     if (n_outputs == 0 || n_outputs > FCMP_PLUS_PLUS_MAX_OUTPUTS)
+298:         return false;
+299:     if (proof.empty())
+300:         return false;
+301:     const std::size_t act_sz = proof.size();
+302:     if (act_sz == 0)
+303:         return false;
+304:     const std::size_t exp_sz = fcmp_pp::fcmp_pp_proof_len(n_inputs, n_tree_layers);
+305:     if (act_sz != exp_sz)
+306:         return false;
+307:     return true;
+308: }
+309: 
+310: template <class TxForwardIt>
+432: static bool collect_fcmp_pp_tx_verify_input(cryptonote::transaction &tx,
+433:     const std::pair<crypto::ec_point, uint8_t> &tree_root_for_block_index,
+434:     fcmp_pp::TreeRootShared &decompressed_tree_root_for_block_index_inout,
+435:     fcmp_pp::FcmpPpVerifyInput &fcmp_pp_verify_input_out)
+436: {
+437:     VER_ASSERT(tx.rct_signatures.type == rct::RCTTypeFcmpPlusPlus, "expected FCMP++ RCT Type");
+438:     VER_ASSERT(!tx.pruned, "expected unpruned FCMP++ tx");
+439: 
+440:     // Make sure tree metadata is correct
+441:     const uint64_t ref_block_index = tx.rct_signatures.p.reference_block;
+442:     const uint8_t n_tree_layers = tx.rct_signatures.p.n_tree_layers;
+443: 
+444:     VER_ASSERT(ref_block_index > 0, "tx reference_block must be > 0");
+445:     VER_ASSERT(n_tree_layers > 0, "tx n_tree_layers must be > 0");
+446: 
+447:     VER_ASSERT(n_tree_layers == tree_root_for_block_index.second, "Unexpected tx n tree layers");
+448: 
+449:     const crypto::ec_point &tree_root = tree_root_for_block_index.first;
+450: 
+451:     // De-compress the tree root
+452:     if (!decompressed_tree_root_for_block_index_inout)
+453:     {
+454:         const auto curve_trees = fcmp_pp::curve_trees::curve_trees_v1();
+455:         decompressed_tree_root_for_block_index_inout = curve_trees->get_tree_root_from_bytes(n_tree_layers, tree_root);
+456:         VER_ASSERT(decompressed_tree_root_for_block_index_inout != nullptr, "Failed to decompress root");
+457:     }
+458: 
+459:     // Expand transaction
+460:     if (!expand_fcmp_pp_tx(tx, decompressed_tree_root_for_block_index_inout))
+461:         return false;
+462: 
+463:     // Now instantiate the FCMP++ verify input
+464:     const auto &rv = tx.rct_signatures;
+465:     const rct::key signable_tx_hash = rct::get_pre_mlsag_hash(rv, hw::get_device("default"));
+466: 
+467:     // Type conversion on pseudo outs
+468:     const auto &pseudoOuts = rv.p.pseudoOuts;
+469:     std::vector<crypto::ec_point> pseudo_outs;
+470:     pseudo_outs.reserve(pseudoOuts.size());
+471:     for (const auto &po : pseudoOuts)
+472:         pseudo_outs.emplace_back(rct::rct2pt(po));
+473: 
+474:     fcmp_pp_verify_input_out = fcmp_pp::fcmp_pp_verify_input_new(
+475:             rct::rct2hash(signable_tx_hash),
+476:             rv.p.fcmp_pp,
+477:             n_tree_layers,
+478:             rv.p.fcmp_ver_helper_data.tree_root,
+479:             pseudo_outs,
+480:             rv.p.fcmp_ver_helper_data.key_images
+481:         );
+482: 
+703:     // FCMP tree root. Future versions of the protocol may differ in this regard, but if this
+704:     // assumption holds true in the future, enable the verification hash by modifying the
+705:     // `untested_tx` condition below.
+706:     const bool untested_tx = !(tx.version == 2 && tx.rct_signatures.type == rct::RCTTypeFcmpPlusPlus);
+707:     VER_ASSERT(!untested_tx,
+708:         "Unknown TX type. Make sure FCMP cache works correctly with this type and then enable it in the code here.");
+709:     VER_ASSERT(!tx.pruned, "Expected unpruned transaction");
+710: 
+711:     fcmp_pp::TreeRootShared decompressed_root;
+712:     std::vector<fcmp_pp::FcmpPpVerifyInput> fcmp_pp_verify_inputs(1); // @TODO: make non-vector verify() overload
+713:     if (!collect_fcmp_pp_tx_verify_input(tx, {dereferenced_fcmp_root, tx.rct_signatures.p.n_tree_layers},
+714:         decompressed_root, fcmp_pp_verify_inputs.back()))
+715:     {
+716:         return false;
+717:     }
+718: 
+719:     return fcmp_pp::verify(fcmp_pp_verify_inputs); 
+720: }
+822:             is_batchable_rv = true;
+823:             break;
+824:         case rct::RCTTypeFcmpPlusPlus:
+825:             if (!is_canonical_bulletproof_plus_layout(rv.p.bulletproofs_plus) ||
+826:                 !is_canonical_fcmp_plus_plus_layout(rv.p.reference_block,
+827:                     rv.p.n_tree_layers,
+828:                     rv.p.pseudoOuts.size(), // number of tx inputs
+829:                     rv.outPk.size(),        // number of tx outputs
+830:                     rv.p.fcmp_pp))
+831:             {
+832:                 MERROR("fcmp_plus_plus does not have canonical form");
+833:                 return false;
+834:             }
+835:             is_batchable_rv = true;
+836:             break;
+837:         default:
+838:             MERROR("Unknown rct type: " << rv.type);
+883:     {
+884:         const crypto::hash &txid = tx_entry.first;
+885:         cryptonote::transaction &tx = tx_entry.second.first;
+886:         if (tx.pruned || tx.version != 2 || tx.rct_signatures.type != rct::RCTTypeFcmpPlusPlus)
+887:         {
+888:             continue;
+889:         }
+890: 
+891:         MDEBUG("Preparing FCMP++ tx " << txid << " for batch verification " << "(" << tx.vin.size() << " inputs)");
+892: 
+893:         const uint64_t reference_block = tx.rct_signatures.p.reference_block;
+894:         const bool r = collect_fcmp_pp_tx_verify_input(tx,
+895:             tree_root_by_block_index.at(reference_block),
+896:             decompressed_tree_roots_by_block_index[reference_block],
+897:             fcmp_pp_verify_inputs.emplace_back());
+898: 
+899:         if (!r)
+900:         {
+901:             return false;
+902:         }
+
+FILE src/cryptonote_core/blockchain.cpp
+93: static bool get_fcmp_tx_tree_root(const BlockchainDB *db,
+94:   const HardFork *m_hardfork,
+95:   const cryptonote::transaction &tx,
+96:   crypto::ec_point &tree_root_out)
+97: {
+98:   tree_root_out = crypto::ec_point{};
+99:   if (!rct::is_rct_fcmp(tx.rct_signatures.type))
+100:     return true;
+101:   CHECK_AND_ASSERT_MES(!tx.pruned, false, "can't get root for pruned FCMP txs");
+102: 
+103:   // Make sure reference block exists in the chain
+104:   CHECK_AND_NO_ASSERT_MES_L1(tx.rct_signatures.p.reference_block < db->height(), false,
+105:       "tx " << get_transaction_hash(tx) << " included reference block that was too high");
+106: 
+107:   // Make sure the reference block is from the block immediately before the FCMP++ fork height or higher.
+108:   // This allows wallets to start constructing FCMP++ txs that can land in the first fork block.
+109:   CHECK_AND_NO_ASSERT_MES_L1((tx.rct_signatures.p.reference_block + 1) >= m_hardfork->get_earliest_ideal_height_for_version(HF_VERSION_FCMP_PLUS_PLUS), false,
+110:       "tx " << get_transaction_hash(tx) << " included reference block that was too low");
+111: 
+112:   // Get the tree root and n tree layers at provided block
+113:   const uint8_t n_tree_layers = db->get_tree_root_at_blk_idx(tx.rct_signatures.p.reference_block, tree_root_out);
+114: 
+115:   // Make sure the provided n tree layers matches expected
+116:   // IMPORTANT!
+117:   CHECK_AND_ASSERT_MES(tx.rct_signatures.p.n_tree_layers == n_tree_layers, false,
+118:       "tx " << get_transaction_hash(tx) << " included incorrect number of tree layers");
+119: 
+120:   return true;
+121: }
+122: //------------------------------------------------------------------
+2170:     // Collect transparent amount commitments
+2171:     std::unordered_map<uint64_t, rct::key> transparent_amount_commitments;
+2172:     collect_transparent_amount_commitments(extra_block_txs, transparent_amount_commitments);
+2173: 
+2174:     // Now that we have the PoW verification out of the way, verify all pool supplement txs
+2175:     tx_verification_context tvc{};
+2176:     if (!ver_non_input_consensus(extra_block_txs, transparent_amount_commitments, tvc, hf_version))
+2177:     {
+2178:       MERROR_VER("Transaction pool supplement verification failure for alt block " << id);
+2179:       bvc.m_verifivation_failed = true;
+2180:       return false;
+2181:     }
+2182: 
+2787: static bool set_fcmp_tx_tree_root(const BlockchainDB *db,
+2788:   const HardFork *m_hardfork,
+2789:   const cryptonote::transaction &tx,
+2790:   std::unordered_map<uint64_t, std::pair<crypto::ec_point, uint8_t>> &tree_root_by_block_idx_inout)
+2791: {
+2792:   if (!rct::is_rct_fcmp(tx.rct_signatures.type))
+2793:     return true;
+2794:   CHECK_AND_ASSERT_MES(!tx.pruned, false, "can't set root for pruned FCMP txs");
+2795: 
+2796:   const uint64_t ref_block_index = tx.rct_signatures.p.reference_block;
+2797: 
+2798:   // See if we already have this block's tree root
+2799:   auto tree_root_it = tree_root_by_block_idx_inout.find(ref_block_index);
+2800:   if (tree_root_it != tree_root_by_block_idx_inout.end())
+2801:   {
+2802:     // cache hit
+2803:     if (tree_root_it->second.second == tx.rct_signatures.p.n_tree_layers)
+2804:       return true;
+2805: 
+2806:     MERROR_VER("Tx included incorrect n tree layers");
+2807:     return false;
+2808:   }
+2809: 
+2810:   // Get ref block's tree root from the db
+2811:   crypto::ec_point tree_root;
+2812:   if (!get_fcmp_tx_tree_root(db, m_hardfork, tx, tree_root))
+2813:   {
+2814:     MERROR_VER("Failed to get referenced tree root");
+2815:     return false;
+2816:   }
+2817: 
+2818:   tree_root_by_block_idx_inout[ref_block_index] = {std::move(tree_root), tx.rct_signatures.p.n_tree_layers};
+2819:   return true;
+2820: }
+3890: 
+3891:   crypto::ec_point ref_tree_root{};
+3892:   if (rct::is_rct_fcmp(tx.rct_signatures.type))
+3893:   {
+3894:     if (pmax_used_block_height)
+3895:       *pmax_used_block_height = tx.rct_signatures.p.reference_block;
+3896: 
+3897:     // Read the db for the tree root for FCMP tx. Enforces that the ref block is in the chain
+3898:     if (!get_fcmp_tx_tree_root(m_db, m_hardfork, tx, ref_tree_root))
+3899:     {
+3900:       // We might not be synced yet and an honest synced peer may have sent us the tx, so we make this a no-drop-offense
+3901:       tvc.m_no_drop_offense = true;
+3902:       return false;
+3903:     }
+3904:   }
+3905:   else if (hf_version >= HF_VERSION_ENFORCE_MIN_AGE)
+3906:   {
+3907:     // enforce min output age on rings
+3958:     if (!ver_input_proofs_rings(tx, pubkeys))
+3959:     {
+3960:       MERROR_VER("Failed to verify input ring signatures for tx " << txid);
+3961:       return false;
+3962:     }
+3963:   }
+3964:   else if (rct::is_rct_fcmp(tx.rct_signatures.type))
+3965:   {
+3966:     // FCMPs
+3967:     if (!ver_input_proofs_fcmps(tx, ref_tree_root))
+3968:     {
+3969:       MERROR_VER("Failed to verify input FCMP++ signatures for tx " << txid);
+3970:       return false;
+3971:     }
+3972:   }
+3973:   else
+3974:   {
+3975:     MERROR_VER("Unrecognized input lookup type for tx " << txid);
+4614:   std::unordered_map<uint64_t, rct::key> transparent_amount_commitments;
+4615: 
+4616:   // verify all non-input consensus rules for txs inside the pool supplement (if not inside checkpoint zone)
+4617: #if defined(PER_BLOCK_CHECKPOINT)
+4618:   if (!fast_check)
+4619: #endif
+4620:   {
+4621:     collect_transparent_amount_commitments(extra_block_txs, transparent_amount_commitments);
+4622: 
+4623:     tx_verification_context tvc{};
+4624:     // If fail non-input consensus rule checking...
+4625:     if (!ver_non_input_consensus(extra_block_txs, transparent_amount_commitments, tvc, hf_version))
+4626:     {
+4627:       MERROR_VER("Pool supplement provided for block with id: " << id << " failed to pass validation");
+4628:       bvc.m_verifivation_failed = true;
+4629:       goto leave;
+4630:     }
+4631:   }
+4632: 
+4633:   // Batch verify FCMP++'s, they'll be cached
+4634:   std::unordered_map<crypto::hash, crypto::hash> batched_fcmp_valid_input_verification_id_by_txid;
+4635: #if defined(PER_BLOCK_CHECKPOINT)
+4636:   if (!fast_check)
+4637: #endif
+4638:   {
+4639:     if (!batch_verify_fcmp_pp_txs(m_db, m_hardfork, extra_block_txs, batched_fcmp_valid_input_verification_id_by_txid))
+4640:     {
+4641:       MERROR_VER("Failed to batch verify FCMP++ txs");
+4642:       bvc.m_verifivation_failed = true;
+4643:       goto leave;
+4644:     }
+
+FILE oxide/crypto/fcmps/src/lib.rs
+747:   /// Verify an FCMP.
+748:   ///
+749:   /// This MAY panic if called with invalid arguments, such as a tree root which doesn't correspond
+750:   /// to the layer count.
+751:   ///
+752:   /// The caller must pass the correct amount of layers for this tree root. If the prover specified
+753:   /// the amount of layers, the specified amount of layers must be checked to be equal to the
+754:   /// actual amount of layers.
+755:   ///
+756:   /// This only queues the FCMP for batch verification. The BatchVerifiers MUST also be verified.
+757:   ///
+758:   /// If this function returns an error, the batch verifiers are corrupted and MUST be discarded.
+759:   // This may be collision resistant regardless of layer count thanks to the expected usage of a
+760:   // distinct curve for the leaves, yet the layer count is cheap to check and avoids the question.
+761:   #[allow(clippy::too_many_arguments)]
+762:   pub fn verify<R: RngCore + CryptoRng>(
+889:     let proof_2_vcs = transcript.read_commitments::<C::C2>(c2_tape.commitments.len(), 0)?;
+890: 
+891:     // Verify the root blind PoK
+892:     {
+893:       let claimed_root = if (layers % 2) == 1 {
+894:         #[allow(clippy::wildcard_enum_match_arm)]
+895:         TreeRoot::<C::C1, C::C2>::C1(match root[0] {
+896:           Variable::CG { commitment: i, index: _ } => params.curve_1_hash_init + proof_1_vcs.C()[i],
+897:           _ => panic!("branch wasn't present in a vector commitment"),
+898:         })
+899:       } else {
+900:         #[allow(clippy::wildcard_enum_match_arm)]
+901:         TreeRoot::<C::C1, C::C2>::C2(match root[0] {
+902:           Variable::CG { commitment: i, index: _ } => params.curve_2_hash_init + proof_2_vcs.C()[i],
+903:           _ => panic!("branch wasn't present in a vector commitment"),
+904:         })
+905:       };
+906:       match (claimed_root, tree) {
+907:         (TreeRoot::C1(claimed), TreeRoot::C1(actual)) => {
+908:           let R = <C::C1 as Ciphersuite>::read_G(&mut &self.root_blind_pok[.. 32])?;
+909:           let s = <C::C1 as Ciphersuite>::read_F(&mut &self.root_blind_pok[32 ..])?;
+910: 
+911:           let c = transcript.challenge::<C::C1>();
+912: 
+913:           // R + cX == sH, where X is the difference in the roots
+914:           // (which should only be the randomness, and H is the generator for the randomness)
+915:           let batch_verifier_weight = <C::C1 as Ciphersuite>::F::random(&mut *rng);
+916:           verifier_1.additional.push((batch_verifier_weight, R));
+917:           verifier_1.additional.push((batch_verifier_weight * c, claimed - actual));
+918:           verifier_1.h -= s * batch_verifier_weight;
+919:         }
+920:         (TreeRoot::C2(claimed), TreeRoot::C2(actual)) => {
+921:           let R = <C::C2 as Ciphersuite>::read_G(&mut &self.root_blind_pok[.. 32])?;
+922:           let s = <C::C2 as Ciphersuite>::read_F(&mut &self.root_blind_pok[32 ..])?;
+923: 
+924:           let c = transcript.challenge::<C::C2>();
+925: 
+926:           // R + cX == sH, where X is the difference in the roots
+927:           // (which should only be the randomness, and H is the generator for the randomness)
+928:           let batch_verifier_weight = <C::C2 as Ciphersuite>::F::random(&mut *rng);
+929:           verifier_2.additional.push((batch_verifier_weight, R));
+930:           verifier_2.additional.push((batch_verifier_weight * c, claimed - actual));
+931:           verifier_2.h -= s * batch_verifier_weight;
+932:         }
+933:         _ => panic!("claimed root is on a distinct layer than tree root"),
+934:       }
+935:     };
+936: 
+985:     c2_statement.verify(rng, verifier_2, &mut transcript)?;
+986: 
+987:     Ok(())
+988:   }
+989: 
+990:   /// Read an FCMP.
+991:   pub fn read(reader: &mut impl io::Read, inputs: usize, layers: usize) -> io::Result<Self> {
+992:     let mut proof = vec![0; Self::proof_size(inputs, layers) - 64];
+993:     reader.read_exact(&mut proof)?;
+994:     let mut root_blind_pok = [0; 64];
+995:     reader.read_exact(&mut root_blind_pok)?;
+996:     Ok(Self { _curves: PhantomData, proof, root_blind_pok })
+997:   }
+998: 
+999:   /// Write a FCMP.
+1000:   pub fn write(&self, writer: &mut impl io::Write) -> io::Result<()> {
+
+FILE oxide/monero-oxide/ringct/fcmp++/src/lib.rs
+183:     FcmpPlusPlus { inputs, fcmp }
+184:   }
+185: 
+186:   /// The size of a FCMP++ proof.
+187:   pub fn proof_size(inputs: usize, layers: usize) -> usize {
+188:     // Each input tuple, without C~, each SAL, and the FCMP
+189:     (inputs * ((3 * 32) + (12 * 32))) + Fcmp::<Curves>::proof_size(inputs, layers)
+190:   }
+191: 
+192:   /// Write a FCMP++ proof.
+193:   pub fn write(&self, writer: &mut impl io::Write) -> io::Result<()> {
+194:     for (input, spend_auth_and_linkability) in &self.inputs {
+195:       input.write_partial(writer)?;
+196:       spend_auth_and_linkability.write(writer)?;
+197:     }
+198:     self.fcmp.write(writer)
+199:   }
+200: 
+201:   /// Read an FCMP++.
+202:   ///
+203:   /// The pseudo-outs are passed in as Monero already defines a field for them. It's less annoying
+204:   /// to receive them here than to move them into here and expose them to Monero. It also informs
+205:   /// us of how many inputs we're reading a proof for.
+206:   ///
+207:   /// The amount of layers for the FCMP are also passed in here as the FCMP's length is variable to
+208:   /// that.
+209:   pub fn read(
+210:     pseudo_outs: &[[u8; 32]],
+211:     layers: usize,
+212:     reader: &mut impl io::Read,
+213:   ) -> io::Result<Self> {
+214:     let mut inputs = vec![];
+215:     for pseudo_out in pseudo_outs {
+216:       inputs
+217:         .push((Input::read_partial(*pseudo_out, reader)?, SpendAuthAndLinkability::read(reader)?));
+218:     }
+219:     let fcmp = Fcmp::read(reader, pseudo_outs.len(), layers)?;
+220:     Ok(Self { inputs, fcmp })
+221:   }
+222: 
+223:   /// Verify an FCMP++.

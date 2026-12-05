@@ -1,0 +1,126 @@
+{
+  "result": "PASS_PUBLIC_RECEIPT_RECONCILIATION",
+  "checks": [
+    "two_pool_startup_and_stratum_login",
+    "two_miners_genuine_shares",
+    "duplicate_share_rejection",
+    "miner_and_node_reconnect",
+    "invalid_pow_rejection",
+    "direct_pool_coinbase_and_exact_accounting",
+    "coinbase_maturity_60_blocks",
+    "seed_only_recovery_same_coinbase",
+    "restored_coinbase_spend_and_fee_accounting"
+  ],
+  "actual_pool_shares": [
+    {
+      "miner": 0,
+      "peer_verified_shares": [
+        {
+          "mainchain_height": 11,
+          "sidechain_height": 1,
+          "difficulty": 100000,
+          "share_id": "a1ac2beabfa09d0c5da365b45d39a7a846a01778110dc375bbb2ac8f032a8afa"
+        },
+        {
+          "mainchain_height": 12,
+          "sidechain_height": 3,
+          "difficulty": 100000,
+          "share_id": "26b504e5be3a429ef8fa42a7636232b7e237670450adc1422beef65fa6ef6a46"
+        }
+      ]
+    },
+    {
+      "miner": 1,
+      "peer_verified_shares": [
+        {
+          "mainchain_height": 10,
+          "sidechain_height": 0,
+          "difficulty": 100000,
+          "share_id": "4df87599ddd9c0d384bef0868190c008a9aafc569ab1efaf3d00835b29e5a628"
+        },
+        {
+          "mainchain_height": 12,
+          "sidechain_height": 2,
+          "difficulty": 100000,
+          "share_id": "f1ded930016ae4a6cb9b0acd9a46448ff75d049ded782758ba265d411634715e"
+        }
+      ]
+    }
+  ],
+  "shared_payout": {
+    "txid": "cdf4d72255e2d47564cf49c7adcfc4dcb0534899ca65f9d30194d5e3d7eab947",
+    "amounts_atomic": [
+      4500000000000,
+      4500000000000
+    ]
+  },
+  "restored_spend": {
+    "txid": "894a982f88a5b699c7ee9b8ffa9437871f6ac696a1abca7cf0b27d09a5d99ccb",
+    "amount_atomic": 1000000000000,
+    "fee_atomic": 649800000
+  },
+  "accounting": {
+    "initial_balances_atomic": [
+      88500000000000,
+      28500000000000
+    ],
+    "final_wallet_balances": [
+      {
+        "balance": 87499350200000,
+        "blocks_to_unlock": 0,
+        "multisig_import_needed": false,
+        "per_subaddress": [
+          {
+            "account_index": 0,
+            "address": "MCqXk1tiC2HKqKbXF18FbJVXouEuCMKHiRM7yfBN3hRmQDKdHnBsfvB4jAr2gTKMxSiFYMVEyBTHn29qjbvS1hLSBn2Vpy8",
+            "address_index": 0,
+            "balance": 87499350200000,
+            "blocks_to_unlock": 0,
+            "label": "Primary account",
+            "num_unspent_outputs": 10,
+            "time_to_unlock": 0,
+            "unlocked_balance": 87499350200000
+          }
+        ],
+        "time_to_unlock": 0,
+        "unlocked_balance": 87499350200000
+      },
+      {
+        "balance": 29500000000000,
+        "blocks_to_unlock": 0,
+        "multisig_import_needed": false,
+        "per_subaddress": [
+          {
+            "account_index": 0,
+            "address": "MCDZNkvgnczLvfsHKbs5EK6TjYiQC66DFUJiZH8VPMrf4pdMZ9NYgspStxKJUnCPyP66ohozUPfWBgAg8A4kL4KdLU5QBLs",
+            "address_index": 0,
+            "balance": 29500000000000,
+            "blocks_to_unlock": 0,
+            "label": "Primary account",
+            "num_unspent_outputs": 5,
+            "time_to_unlock": 0,
+            "unlocked_balance": 29500000000000
+          }
+        ],
+        "time_to_unlock": 0,
+        "unlocked_balance": 29500000000000
+      }
+    ],
+    "coinbase_sum": {
+      "credits": 0,
+      "emission_amount": 900000000000000,
+      "emission_amount_top64": 0,
+      "fee_amount": 649800000,
+      "fee_amount_top64": 0,
+      "status": "OK",
+      "top_hash": "",
+      "untrusted": false,
+      "wide_emission_amount": "0x3328b944c4000",
+      "wide_fee_amount": "0x26bb2940"
+    }
+  },
+  "public_confirmation_headers_matched": 87,
+  "signed_spend_ring_size": 16,
+  "signed_spend_rct_type": 6,
+  "scope": "Post-run local checker; not independent reviewer or QA acceptance"
+}

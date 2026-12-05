@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "python_ast": [
+    "prepare-local.py",
+    "test-local.py",
+    "local_miner.py",
+    "test-profile.py",
+    "test-profile-admission.py",
+    "test-template-rollback.py",
+    "export-public-chain.py",
+    "verify-local.py"
+  ],
+  "shell_syntax": [
+    "build-local.sh",
+    "test-local.sh"
+  ],
+  "diff_checks": "scoped project and nested P2Pool diff",
+  "patch_matches_live_source": true,
+  "patch_sha256": "0b28c5d96d33de90436ec7cdce2d58bf5af8c29d2a3f0c98202d57bde89dede6",
+  "preserved_original_manifest_entries": 61,
+  "repository_head": "4ab9148d560004b85fce6376593cafa3f7a69cab",
+  "p2pool_head": "9bac5bdd6c5a729a2c3824430c2aeb6049faa8e4",
+  "final_verifier_sha256": "d01a036be8dd231da1a10ba2459332f40bb1263c443ffc5840576aa996e65763",
+  "final_verifier_raw_and_compressed_evidence": "PASS; identical receipts",
+  "runtime_binary_hashes_reverified": true
+}

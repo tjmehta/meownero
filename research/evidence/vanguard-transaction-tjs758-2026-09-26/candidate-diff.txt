@@ -1,0 +1,92 @@
+ .../MANIFEST.sha256                                |  44 ++++
+ .../build.docker.log                               |   0
+ .../build.memory                                   |   1 +
+ .../build.memory-events                            |   6 +
+ .../cmake.log                                      |  63 ++++++
+ .../gxx.txt                                        |   5 +
+ .../make.log                                       |  95 +++++++++
+ .../receipt.json                                   | 146 +++++++++++++
+ .../run1.docker.log                                |   0
+ .../run1.memory                                    |   1 +
+ .../run1.memory-events                             |   6 +
+ .../run1/blob_suffix.tx.bin                        | Bin 0 -> 5434 bytes
+ .../run1/blob_truncated.tx.bin                     | Bin 0 -> 5432 bytes
+ .../run1/carrot_view_tag_changed.tx.bin            | Bin 0 -> 5433 bytes
+ .../run1/core.log                                  | 229 +++++++++++++++++++++
+ .../run1/fee_changed.tx.bin                        | Bin 0 -> 5433 bytes
+ .../run1/observations.tsv                          |   9 +
+ .../run1/proof_corrupt.tx.bin                      | Bin 0 -> 5433 bytes
+ .../run1/range_proof_corrupt.tx.bin                | Bin 0 -> 5433 bytes
+ .../run1/results.tsv                               |  53 +++++
+ .../run1/stderr.log                                |   0
+ .../run1/stdout.log                                |   0
+ .../run1/unknown_reference_block.tx.bin            | Bin 0 -> 5433 bytes
+ .../run1/valid.tx.bin                              | Bin 0 -> 5433 bytes
+ .../run1/wrong_depth_exact_size.tx.bin             | Bin 0 -> 5817 bytes
+ .../run2.docker.log                                |   0
+ .../run2.memory                                    |   1 +
+ .../run2.memory-events                             |   6 +
+ .../run2/blob_suffix.tx.bin                        | Bin 0 -> 5434 bytes
+ .../run2/blob_truncated.tx.bin                     | Bin 0 -> 5432 bytes
+ .../run2/carrot_view_tag_changed.tx.bin            | Bin 0 -> 5433 bytes
+ .../run2/core.log                                  | 229 +++++++++++++++++++++
+ .../run2/fee_changed.tx.bin                        | Bin 0 -> 5433 bytes
+ .../run2/observations.tsv                          |   9 +
+ .../run2/proof_corrupt.tx.bin                      | Bin 0 -> 5433 bytes
+ .../run2/range_proof_corrupt.tx.bin                | Bin 0 -> 5433 bytes
+ .../run2/results.tsv                               |  53 +++++
+ .../run2/stderr.log                                |   0
+ .../run2/stdout.log                                |   0
+ .../run2/unknown_reference_block.tx.bin            | Bin 0 -> 5433 bytes
+ .../run2/valid.tx.bin                              | Bin 0 -> 5433 bytes
+ .../run2/wrong_depth_exact_size.tx.bin             | Bin 0 -> 5817 bytes
+ .../rustc.txt                                      |   7 +
+ .../source-lock.json                               |  92 +++++++++
+ .../upstream-injection.diff                        |  11 +
+ .../MANIFEST.sha256                                |  44 ++++
+ .../build.docker.log                               |   0
+ .../build.memory                                   |   1 +
+ .../build.memory-events                            |   6 +
+ .../cmake.log                                      |  63 ++++++
+ .../gxx.txt                                        |   5 +
+ .../make.log                                       |  60 ++++++
+ .../receipt.json                                   | 146 +++++++++++++
+ .../run1.docker.log                                |   0
+ .../run1.memory                                    |   1 +
+ .../run1.memory-events                             |   6 +
+ .../run1/blob_suffix.tx.bin                        | Bin 0 -> 5434 bytes
+ .../run1/blob_truncated.tx.bin                     | Bin 0 -> 5432 bytes
+ .../run1/carrot_view_tag_changed.tx.bin            | Bin 0 -> 5433 bytes
+ .../run1/core.log                                  | 229 +++++++++++++++++++++
+ .../run1/fee_changed.tx.bin                        | Bin 0 -> 5433 bytes
+ .../run1/observations.tsv                          |   9 +
+ .../run1/proof_corrupt.tx.bin                      | Bin 0 -> 5433 bytes
+ .../run1/range_proof_corrupt.tx.bin                | Bin 0 -> 5433 bytes
+ .../run1/results.tsv                               |  53 +++++
+ .../run1/stderr.log                                |   0
+ .../run1/stdout.log                                |   0
+ .../run1/unknown_reference_block.tx.bin            | Bin 0 -> 5433 bytes
+ .../run1/valid.tx.bin                              | Bin 0 -> 5433 bytes
+ .../run1/wrong_depth_exact_size.tx.bin             | Bin 0 -> 5817 bytes
+ .../run2.docker.log                                |   0
+ .../run2.memory                                    |   1 +
+ .../run2.memory-events                             |   6 +
+ .../run2/blob_suffix.tx.bin                        | Bin 0 -> 5434 bytes
+ .../run2/blob_truncated.tx.bin                     | Bin 0 -> 5432 bytes
+ .../run2/carrot_view_tag_changed.tx.bin            | Bin 0 -> 5433 bytes
+ .../run2/core.log                                  | 229 +++++++++++++++++++++
+ .../run2/fee_changed.tx.bin                        | Bin 0 -> 5433 bytes
+ .../run2/observations.tsv                          |   9 +
+ .../run2/proof_corrupt.tx.bin                      | Bin 0 -> 5433 bytes
+ .../run2/range_proof_corrupt.tx.bin                | Bin 0 -> 5433 bytes
+ .../run2/results.tsv                               |  53 +++++
+ .../run2/stderr.log                                |   0
+ .../run2/stdout.log                                |   0
+ .../run2/unknown_reference_block.tx.bin            | Bin 0 -> 5433 bytes
+ .../run2/valid.tx.bin                              | Bin 0 -> 5433 bytes
+ .../run2/wrong_depth_exact_size.tx.bin             | Bin 0 -> 5817 bytes
+ .../rustc.txt                                      |   7 +
+ .../source-lock.json                               |  92 +++++++++
+ .../upstream-injection.diff                        |  11 +
+ research/vanguard-transaction-tjs751-2026-09-26.md |   4 +
+ 91 files changed, 2101 insertions(+)

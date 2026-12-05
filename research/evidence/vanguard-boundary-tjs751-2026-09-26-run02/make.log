@@ -1,0 +1,106 @@
+[  3%] Built target obj_device
+[  3%] Built target easylogging
+[ 19%] Built target randomx
+[ 32%] Built target obj_epee
+[ 32%] Built target epee
+[ 32%] Built target genversion
+[ 35%] Built target obj_version
+[ 35%] Built target version
+[ 48%] Built target obj_cncrypto
+[ 48%] Built target cncrypto
+[ 58%] Built target obj_common
+[ 58%] Built target common
+[ 77%] Built target monero-crypto-amd64-64-24k
+[ 77%] Built target wallet-crypto
+[ 80%] Building fcmp++ rust lib
+    Finished `release` profile [optimized] target(s) in 0.32s
+Finished copying fcmp++ rust targets
+[ 80%] Built target fcmp_pp_rust
+[ 83%] Built target obj_fcmp_pp
+[ 83%] Built target fcmp_pp
+[ 87%] Built target obj_ringct_basic
+[ 87%] Built target ringct_basic
+[ 87%] Built target obj_cryptonote_format_utils_basic
+[ 87%] Built target cryptonote_format_utils_basic
+[ 87%] Built target device
+[ 87%] Built target obj_ringct
+[ 90%] Built target ringct
+[ 90%] Built target obj_checkpoints
+[ 90%] Built target checkpoints
+[ 96%] Built target obj_cryptonote_basic
+[100%] Built target cryptonote_basic
+[100%] Building CXX object tests/vanguard_boundary/CMakeFiles/vanguard_boundary_tests.dir/boundary_tests.cpp.o
+In file included from /src/tests/vanguard_boundary/boundary_tests.cpp:3:
+/src/tests/vanguard_boundary/verify.h:23:32: error: 'FcmpInputCompressed' is not a member of 'fcmp_pp'; did you mean 'FcmpInputCompressed'?
+   23 |     const std::vector<fcmp_pp::FcmpInputCompressed> &inputs);
+      |                                ^~~~~~~~~~~~~~~~~~~
+In file included from /src/src/fcmp_pp/prove.h:36,
+                 from /src/tests/vanguard_boundary/verify.h:3:
+/src/src/fcmp_pp/fcmp_pp_rust/fcmp++.h:90:8: note: 'FcmpInputCompressed' declared here
+   90 | struct FcmpInputCompressed
+      |        ^~~~~~~~~~~~~~~~~~~
+/src/tests/vanguard_boundary/verify.h:23:51: error: template argument 1 is invalid
+   23 |     const std::vector<fcmp_pp::FcmpInputCompressed> &inputs);
+      |                                                   ^
+/src/tests/vanguard_boundary/verify.h:23:51: error: template argument 2 is invalid
+/src/tests/vanguard_boundary/boundary_tests.cpp: In function 'int main(int, char**)':
+/src/tests/vanguard_boundary/boundary_tests.cpp:77:30: error: 'FcmpInputCompressed' is not a member of 'fcmp_pp'; did you mean 'FcmpInputCompressed'?
+   77 |         std::vector<fcmp_pp::FcmpInputCompressed> inputs;
+      |                              ^~~~~~~~~~~~~~~~~~~
+/src/src/fcmp_pp/fcmp_pp_rust/fcmp++.h:90:8: note: 'FcmpInputCompressed' declared here
+   90 | struct FcmpInputCompressed
+      |        ^~~~~~~~~~~~~~~~~~~
+/src/tests/vanguard_boundary/boundary_tests.cpp:77:49: error: template argument 1 is invalid
+   77 |         std::vector<fcmp_pp::FcmpInputCompressed> inputs;
+      |                                                 ^
+/src/tests/vanguard_boundary/boundary_tests.cpp:77:49: error: template argument 2 is invalid
+/src/tests/vanguard_boundary/boundary_tests.cpp:78:97: error: invalid initialization of reference of type 'std::vector<FcmpInputCompressed>&' from expression of type 'int'
+   78 |         fcmp_pp::fcmp_pp_parts_from_proof_v1(f.proof, f.pseudo_outs, f.layers, membership, sal, inputs);
+      |                                                                                                 ^~~~~~
+In file included from /src/src/fcmp_pp/prove.h:37:
+/src/src/fcmp_pp/fcmp_pp_types.h:446:39: note: in passing argument 6 of 'void fcmp_pp::fcmp_pp_parts_from_proof_v1(const FcmpPpProof&, const std::vector<crypto::ec_point>&, uint8_t, FcmpMembershipProof&, std::vector<std::vector<unsigned char> >&, std::vector<FcmpInputCompressed>&)'
+  446 |     std::vector<FcmpInputCompressed> &fcmp_raw_inputs_out);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+/src/tests/vanguard_boundary/boundary_tests.cpp: In lambda function:
+/src/tests/vanguard_boundary/boundary_tests.cpp:96:85: error: invalid initialization of reference of type 'const std::vector<FcmpInputCompressed>&' from expression of type 'int'
+   96 |                 return member ? fcmp_pp::verify_membership(proof, layers, raw_root, ins)
+      |                                                                                     ^~~
+/src/src/fcmp_pp/prove.h:86:45: note: in passing argument 4 of 'bool fcmp_pp::verify_membership(const FcmpMembershipProof&, std::size_t, const TreeRootShared&, const std::vector<FcmpInputCompressed>&)'
+   86 |     const std::vector<FcmpInputCompressed> &inputs);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/src/tests/vanguard_boundary/boundary_tests.cpp: In function 'int main(int, char**)':
+/src/tests/vanguard_boundary/boundary_tests.cpp:103:19: error: no match for call to '(const main(int, char**)::<lambda(const std::string&, const std::string&, const std::function<bool()>&)>) (std::__cxx11::basic_string<char>, const char [5], const main(int, char**)::<lambda()>&)'
+  103 |             record(kind + "raw.valid", "true", raw);
+      |             ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/src/tests/vanguard_boundary/boundary_tests.cpp:79:29: note: candidate: 'main(int, char**)::<lambda(const std::string&, const std::string&, const std::function<bool()>&)>'
+   79 |         const auto record = [&](const std::string &id, const std::string &expected, const std::function<bool()> &call)
+      |                             ^
+/src/tests/vanguard_boundary/boundary_tests.cpp:79:29: note:   no known conversion for argument 3 from 'const main(int, char**)::<lambda()>' to 'const std::function<bool()>&'
+/src/tests/vanguard_boundary/boundary_tests.cpp:105:19: error: no match for call to '(const main(int, char**)::<lambda(const std::string&, const std::string&, const std::function<bool()>&)>) (std::__cxx11::basic_string<char>, const char [5], const main(int, char**)::<lambda()>&)'
+  105 |             record(kind + "raw.trailing", "true", raw);
+      |             ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/src/tests/vanguard_boundary/boundary_tests.cpp:79:29: note: candidate: 'main(int, char**)::<lambda(const std::string&, const std::string&, const std::function<bool()>&)>'
+   79 |         const auto record = [&](const std::string &id, const std::string &expected, const std::function<bool()> &call)
+      |                             ^
+/src/tests/vanguard_boundary/boundary_tests.cpp:79:29: note:   no known conversion for argument 3 from 'const main(int, char**)::<lambda()>' to 'const std::function<bool()>&'
+/src/tests/vanguard_boundary/boundary_tests.cpp:110:23: error: no match for call to '(const main(int, char**)::<lambda(const std::string&, const std::string&, const std::function<bool()>&)>) (std::__cxx11::basic_string<char>, const char*, const main(int, char**)::<lambda()>&)'
+  110 |                 record(kind + "raw.layer_minus_1", count == 2 ? "false" : "signal_6", raw);
+      |                 ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/src/tests/vanguard_boundary/boundary_tests.cpp:79:29: note: candidate: 'main(int, char**)::<lambda(const std::string&, const std::string&, const std::function<bool()>&)>'
+   79 |         const auto record = [&](const std::string &id, const std::string &expected, const std::function<bool()> &call)
+      |                             ^
+/src/tests/vanguard_boundary/boundary_tests.cpp:79:29: note:   no known conversion for argument 3 from 'const main(int, char**)::<lambda()>' to 'const std::function<bool()>&'
+/src/tests/vanguard_boundary/boundary_tests.cpp:135:41: error: request for member 'clear' in 'ins', which is of non-class type 'int'
+  135 |             po.clear(); ki.clear(); ins.clear();
+      |                                         ^~~~~
+/src/tests/vanguard_boundary/boundary_tests.cpp:137:49: error: request for member 'resize' in 'ins', which is of non-class type 'int'
+  137 |             po.resize(129); ki.resize(129); ins.resize(129);
+      |                                                 ^~~~~~
+/src/tests/vanguard_boundary/boundary_tests.cpp:147:60: error: 'class fcmp_pp::tower_cycle::Selene' has no member named 'get_hash_init_point'; did you mean 'hash_init_point'?
+  147 |             root.root = trees->m_c1->to_bytes(trees->m_c1->get_hash_init_point(0));
+      |                                                            ^~~~~~~~~~~~~~~~~~~
+      |                                                            hash_init_point
+make[3]: *** [tests/vanguard_boundary/CMakeFiles/vanguard_boundary_tests.dir/build.make:76: tests/vanguard_boundary/CMakeFiles/vanguard_boundary_tests.dir/boundary_tests.cpp.o] Error 1
+make[2]: *** [CMakeFiles/Makefile2:5441: tests/vanguard_boundary/CMakeFiles/vanguard_boundary_tests.dir/all] Error 2
+make[1]: *** [CMakeFiles/Makefile2:5448: tests/vanguard_boundary/CMakeFiles/vanguard_boundary_tests.dir/rule] Error 2
+make: *** [Makefile:1739: vanguard_boundary_tests] Error 2

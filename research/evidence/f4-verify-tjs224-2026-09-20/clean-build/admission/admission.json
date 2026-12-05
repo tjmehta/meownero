@@ -1,0 +1,79 @@
+{
+  "result": "PASS",
+  "scope": "Actual pool admission refusals against an explicitly synthetic loopback RPC.\n\nThis checks fail-closed wiring, not daemon consensus or authentic header proofs.\nNo wallet secrets or miner work are involved.\n",
+  "cases": [
+    {
+      "case": "wrong-target",
+      "exit": -6,
+      "refusal": "Meownero daemon target mismatch",
+      "requests": [
+        {
+          "jsonrpc": "2.0",
+          "id": "0",
+          "method": "get_info"
+        }
+      ],
+      "mining_servers_started": false
+    },
+    {
+      "case": "wrong-genesis",
+      "exit": -6,
+      "refusal": "Meownero genesis/subsidy mismatch",
+      "requests": [
+        {
+          "jsonrpc": "2.0",
+          "id": "0",
+          "method": "get_info"
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "0",
+          "method": "get_version"
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "0",
+          "method": "get_block_header_by_height",
+          "params": {
+            "height": 0
+          }
+        }
+      ],
+      "mining_servers_started": false
+    },
+    {
+      "case": "wrong-subsidy",
+      "exit": -6,
+      "refusal": "Meownero genesis/subsidy mismatch",
+      "requests": [
+        {
+          "jsonrpc": "2.0",
+          "id": "0",
+          "method": "get_info"
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "0",
+          "method": "get_version"
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "0",
+          "method": "get_block_header_by_height",
+          "params": {
+            "height": 0
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "0",
+          "method": "get_block_header_by_height",
+          "params": {
+            "height": 1
+          }
+        }
+      ],
+      "mining_servers_started": false
+    }
+  ]
+}

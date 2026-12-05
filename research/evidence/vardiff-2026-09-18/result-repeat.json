@@ -1,0 +1,223 @@
+{
+  "result": "PASS",
+  "level": 32,
+  "target_seconds": 90,
+  "reward_atomic": 9000000000000,
+  "min_difficulty_floor": 1,
+  "criteria": {
+    "AC1_non_floor_variable_difficulty": true,
+    "AC2_departure_recovery_response": true,
+    "AC3_cumulative_work_not_height_selection": true,
+    "AC4_invariants_convergence_restart": true
+  },
+  "phases": {
+    "A_witness": {
+      "base_blocks": 12,
+      "ramp_peak_difficulty": 33,
+      "stable_difficulty": 32,
+      "root_height": 12,
+      "root_cumulative_difficulty": 312
+    },
+    "B_departure_recovery": {
+      "stable": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "departure_50pct_2x_spacing": [
+        32,
+        30,
+        29,
+        27,
+        26
+      ],
+      "departure_90pct_10x_spacing": [
+        25,
+        19,
+        15,
+        12,
+        11
+      ],
+      "recovery_faster_spacing": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        13,
+        13,
+        13
+      ],
+      "note": "timestamp-driven hashpower model on the real daemon DAA; not a live hashrate race"
+    },
+    "C_vardiff_reorg": {
+      "root_height": 12,
+      "root_cumulative_difficulty": 312,
+      "main_height": 36,
+      "main_cumulative_difficulty": 467,
+      "main_blocks": 24,
+      "main_added_work": 155,
+      "main_last_difficulty": 2,
+      "attacker_height": 17,
+      "attacker_cumulative_difficulty": 472,
+      "attacker_blocks": 5,
+      "attacker_peak_difficulty": 32,
+      "height_delta_attacker_minus_main": -19,
+      "work_delta_attacker_minus_main": 5,
+      "switch_at_attacker_block_index": 4,
+      "displaced_main_blocks": 24,
+      "orphan_status_confirmed_via_alt_lookup": 5,
+      "converged_tip_hash": "20cf4c261475ecc6603a088abbfc55549f9519fdfd681d22662f1345c8bc81b7",
+      "emission_height": 17,
+      "emission_amount": 153000000000000,
+      "recomputed_cumulative_difficulty": 472,
+      "recovery_after_reorg_difficulty": [
+        32,
+        32,
+        32
+      ],
+      "restart_preserved_tip": true
+    }
+  },
+  "difficulty_trajectory_base": [
+    {
+      "height": 1,
+      "difficulty": 1,
+      "cumulative_difficulty": 2,
+      "timestamp": 1788783265,
+      "pow_submits": 1
+    },
+    {
+      "height": 2,
+      "difficulty": 1,
+      "cumulative_difficulty": 3,
+      "timestamp": 1788783270,
+      "pow_submits": 1
+    },
+    {
+      "height": 3,
+      "difficulty": 18,
+      "cumulative_difficulty": 21,
+      "timestamp": 1788783318,
+      "pow_submits": 26
+    },
+    {
+      "height": 4,
+      "difficulty": 33,
+      "cumulative_difficulty": 54,
+      "timestamp": 1788783411,
+      "pow_submits": 97
+    },
+    {
+      "height": 5,
+      "difficulty": 33,
+      "cumulative_difficulty": 87,
+      "timestamp": 1788783504,
+      "pow_submits": 25
+    },
+    {
+      "height": 6,
+      "difficulty": 33,
+      "cumulative_difficulty": 120,
+      "timestamp": 1788783597,
+      "pow_submits": 5
+    },
+    {
+      "height": 7,
+      "difficulty": 32,
+      "cumulative_difficulty": 152,
+      "timestamp": 1788783687,
+      "pow_submits": 29
+    },
+    {
+      "height": 8,
+      "difficulty": 32,
+      "cumulative_difficulty": 184,
+      "timestamp": 1788783777,
+      "pow_submits": 16
+    },
+    {
+      "height": 9,
+      "difficulty": 32,
+      "cumulative_difficulty": 216,
+      "timestamp": 1788783867,
+      "pow_submits": 6
+    },
+    {
+      "height": 10,
+      "difficulty": 32,
+      "cumulative_difficulty": 248,
+      "timestamp": 1788783957,
+      "pow_submits": 15
+    },
+    {
+      "height": 11,
+      "difficulty": 32,
+      "cumulative_difficulty": 280,
+      "timestamp": 1788784047,
+      "pow_submits": 29
+    },
+    {
+      "height": 12,
+      "difficulty": 32,
+      "cumulative_difficulty": 312,
+      "timestamp": 1788784137,
+      "pow_submits": 3
+    }
+  ],
+  "attacker_blocks_detail": [
+    {
+      "height": 13,
+      "difficulty": 32,
+      "cumulative_difficulty": 344,
+      "timestamp": 1788784227,
+      "pow_submits": 15
+    },
+    {
+      "height": 14,
+      "difficulty": 32,
+      "cumulative_difficulty": 376,
+      "timestamp": 1788784317,
+      "pow_submits": 14
+    },
+    {
+      "height": 15,
+      "difficulty": 32,
+      "cumulative_difficulty": 408,
+      "timestamp": 1788784407,
+      "pow_submits": 30
+    },
+    {
+      "height": 16,
+      "difficulty": 32,
+      "cumulative_difficulty": 440,
+      "timestamp": 1788784497,
+      "pow_submits": 22
+    },
+    {
+      "height": 17,
+      "difficulty": 32,
+      "cumulative_difficulty": 472,
+      "timestamp": 1788784587,
+      "pow_submits": 19
+    }
+  ],
+  "total_pow_submits": 536
+}

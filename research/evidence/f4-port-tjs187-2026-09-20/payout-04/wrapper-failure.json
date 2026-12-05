@@ -1,0 +1,9 @@
+{
+  "native_exec_session": 29290,
+  "session_exit_code": 127,
+  "stderr_tail": "spikes/p2pool/test-local.sh: line 35: arness/test-local.py: No such file or directory",
+  "container_exit_code": 0,
+  "payload_result": "PASS_LOCAL_PAYOUT_LIFECYCLE",
+  "cause": "Checkout shell wrapper was edited while Bash was running it; its resumed file offset no longer matched. Original run.exit remains 127 and strict verifier rejects this run.",
+  "fix": "Build and runtime wrappers exec their saved copies; runtime mounts saved harness files. Full final-candidate lifecycle rerun required."
+}

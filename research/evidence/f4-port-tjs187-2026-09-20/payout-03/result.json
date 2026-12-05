@@ -1,0 +1,6654 @@
+{
+  "scope": "local selected 9/90; native DAA; actual RandomX/P2Pool; no fixed difficulty",
+  "checks": {
+    "two_pool_startup_and_stratum_login": "PASS",
+    "two_miners_genuine_shares": "PASS",
+    "duplicate_share_rejection": "PASS",
+    "miner_and_node_reconnect": "PASS",
+    "invalid_pow_rejection": "PASS",
+    "direct_pool_coinbase_and_exact_accounting": "PASS"
+  },
+  "result": "FAIL",
+  "phase": "maturity",
+  "miners": [
+    {
+      "name": "miner0-reconnected",
+      "hashes": 101086,
+      "accepted": [
+        {
+          "job_id": "1",
+          "height": 1,
+          "nonce": "e9010000",
+          "hash": "34b0dc3ddd3ed9b0569ca42c101317f2a41cc9294629818ca397feec64f70700",
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "3",
+          "height": 3,
+          "nonce": "35010000",
+          "hash": "279ba9f8343713358ab189d59636ab3c8cd712739f2c38941a72718fdb391f00",
+          "response": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "4",
+          "height": 4,
+          "nonce": "cb000000",
+          "hash": "6a76f081735f9b19a2bb7127f37c4d013ffa108c6e03cef3a65d59317bbd3700",
+          "response": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "5",
+          "height": 5,
+          "nonce": "04060000",
+          "hash": "04178408f4e8c8ed14b5e45da6b48e6b58cf3eabae0fa5a10b666a9b21f40500",
+          "response": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "6",
+          "height": 6,
+          "nonce": "d8000000",
+          "hash": "7e63fd5206eccfad7481f41cd4f8fb78fa0b9b15ccd11898d549d1a961401b00",
+          "response": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "8",
+          "height": 8,
+          "nonce": "da010000",
+          "hash": "d89cc1288ce43b7df90ebbbcfb1951ceeef2a461a9b51593898bdb1239641b00",
+          "response": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "8",
+          "height": 8,
+          "nonce": "bb0c0000",
+          "hash": "31fc7dbca5f085a62e4a3cfe15946e77beb235173c04d05e3998eaba0cbc0700",
+          "response": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "76000000",
+          "hash": "89be419ba3ebe3a68f1dd8c67936c80e9883989064b7610fe0cfeb093bba4000",
+          "response": {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "51040000",
+          "hash": "e29109c9f80f31e5fbff2db182ffcef8ef3d568272e6efb69b7edcae9a6b2100",
+          "response": {
+            "id": 10,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "96070000",
+          "hash": "e92728175862d693fd0f45624d60d1b04fbc87ef8cbb73ae1f3f42dedaf22400",
+          "response": {
+            "id": 11,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "14080000",
+          "hash": "93be333bc4053b30e5943ffb6253e4b59a9c350747db9d57a1d1510aa0312000",
+          "response": {
+            "id": 12,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "fb0b0000",
+          "hash": "437fb248255f88b96259c0c2d7c7ef608d02e13b907c58f2f4ee4ece111d1d00",
+          "response": {
+            "id": 13,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "93130000",
+          "hash": "b147be049e4f9bbfacfc21835da7486cbde226e0c24b57c9c6d2f85b76a50000",
+          "response": {
+            "id": 14,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "36160000",
+          "hash": "32b3acb923b18669bfbb191e11a2e83a5846b688f005f4de77ec77d618d73d00",
+          "response": {
+            "id": 16,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "1c1a0000",
+          "hash": "43191be69fc57a340f95cc651566a6bdf147ed2ec484769ff7f5c5ad87e03c00",
+          "response": {
+            "id": 17,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "161f0000",
+          "hash": "500bb706d7a787d3e0db7a232a1c6e5b8a9f27e3e1d6b2b00da11b5101ed2a00",
+          "response": {
+            "id": 18,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "50290000",
+          "hash": "45e93e8f2ca317bb8f36d0871585aa34e131f6f58db2b3b6f9170f7b5b343e00",
+          "response": {
+            "id": 19,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "262b0000",
+          "hash": "605d1b238a7177797f9cb8dea6c7a0dd90be945438e099a474e75e3833023300",
+          "response": {
+            "id": 20,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "81330000",
+          "hash": "a44923b1f72bb40f434ccc755e564312e3a2d6397dbe957633eb12cb20cd0f00",
+          "response": {
+            "id": 21,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "c13a0000",
+          "hash": "495edfffe5d6946dbe4373e26b5b53173bc49b85a30fa2fb2cf870c30b5f1900",
+          "response": {
+            "id": 22,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "023b0000",
+          "hash": "377c141afff42987a4da013583a9a7936675090e3fef85015bacb54ef1bc2900",
+          "response": {
+            "id": 23,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "b23c0000",
+          "hash": "707b99ad5f1401091e9d6ccc0df19bb0352ac640de65ead3ca11fc8c71d62000",
+          "response": {
+            "id": 24,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "003e0000",
+          "hash": "7c7932b35044d7d3ef3aa03e4fd1d52fb8ad1f1f17c2bcfa0108bfb34a591800",
+          "response": {
+            "id": 25,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "473f0000",
+          "hash": "db9fe2d4ca051dfbc2648a081e8523b4c07f5475f31319e4c8a6e650eca70f00",
+          "response": {
+            "id": 26,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "19410000",
+          "hash": "ac624a328f5a6869d325ceacfc7741bd373cac7c20c28df5c3194ae83e202400",
+          "response": {
+            "id": 27,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "61440000",
+          "hash": "81ca5e9cc13c291daa97cb42f80180df000c064d77f673416b54d8ab1c060400",
+          "response": {
+            "id": 28,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "7a450000",
+          "hash": "df4946415a4bf7d8e93935955fec0b31779a0f8a4841dc88849c03d695062400",
+          "response": {
+            "id": 29,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "90470000",
+          "hash": "e00e7f39c6dc25747c115ea59925a400112a08ff90dfddc3f954267bf0860600",
+          "response": {
+            "id": 30,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "13490000",
+          "hash": "9c0017666f2d4ec678fab4eb57464b00e0f2a73c61875769957b0fe8dcfc1800",
+          "response": {
+            "id": 31,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "054a0000",
+          "hash": "5df80a66a3b7842750c1c1d770aecbfc1ab1198838efeeab6056c6d85d342500",
+          "response": {
+            "id": 32,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "53500000",
+          "hash": "a918090d08076ab721bb1fcd09c95fbec9c5ec26236214af83455a13ae531e00",
+          "response": {
+            "id": 33,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "cd520000",
+          "hash": "8fd46e94aa1be6635ebcd11fae3c6e04288912cdf072cfa039375645fe452c00",
+          "response": {
+            "id": 34,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "ee540000",
+          "hash": "619648d8df05ecbb7f9ec41a48d62aa01b29a3be48f271ebaab6839415c43700",
+          "response": {
+            "id": 35,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "6a580000",
+          "hash": "ce92bc0d23515afb8fc69824f2a9bbaca7c0abce92809d0c09875128e92e3800",
+          "response": {
+            "id": 36,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "9d5a0000",
+          "hash": "934cfb8fa2bf49b824617d42c794c664c72c376882f61efcd376aa4cef030500",
+          "response": {
+            "id": 37,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "2e5d0000",
+          "hash": "a328d36bee79b813ca77071ef20444d25e9b17ba1b947411912055c31bfe1300",
+          "response": {
+            "id": 38,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "665d0000",
+          "hash": "1490640aef38861da60eea1fc3751fa719788fff4f1d480d28a901b89f6b3100",
+          "response": {
+            "id": 39,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "f6620000",
+          "hash": "ffba93466e30141b2c2762e62c5956ebefb62434abd1ba00f8fbca0a1fb70f00",
+          "response": {
+            "id": 40,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "04670000",
+          "hash": "b3abe74af1cfa8adb009e6bc3ff3b42d5a873fb5f3e255e1afa52edb48af2c00",
+          "response": {
+            "id": 41,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "586b0000",
+          "hash": "d50a10923185349f4ba22cb03ef5fb75f0211e7224de84f0abedee0b01570300",
+          "response": {
+            "id": 42,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "066d0000",
+          "hash": "1736fc3aa4757f3b1ba03bcbe7c3b00653f12472c46a6147cd0cc141f1513c00",
+          "response": {
+            "id": 43,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "d7750000",
+          "hash": "3e35a9fafd1f8a69bdfe919ec58456b776480a0bef4ac95f7faf239c57ca4000",
+          "response": {
+            "id": 44,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "167a0000",
+          "hash": "2b2de66285c501a3fea02501f96cb0f5c302d19ea1a001bf9081dfade00f3100",
+          "response": {
+            "id": 45,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "1d810000",
+          "hash": "955b4ccfedbd760b34465ec763cf75d1a82d1450cb1179a00ecdad2ceb9a0100",
+          "response": {
+            "id": 46,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "3f040000",
+          "hash": "ef718323e9e6f8dbc1c259d5d529173ba947b5abc5fc22a8117aacd65a3f0d00",
+          "response": {
+            "id": 47,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "bd040000",
+          "hash": "f1dd7745889b469ede9a926ad3cb5c154962806532eedcdcffe02f736a0f2200",
+          "response": {
+            "id": 48,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "11050000",
+          "hash": "974b79abb8690b3111737dec90df3021677a676c5300013ee34b098d81992400",
+          "response": {
+            "id": 49,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "6d060000",
+          "hash": "e1e066950bd4f5b9db44e63691446ac79dc7f9aef1af3f2d8c55eb997a164100",
+          "response": {
+            "id": 50,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "87060000",
+          "hash": "bd675b2f962a989d323327178790b149b00d64a16f15755aa451e9361d2e2300",
+          "response": {
+            "id": 51,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "98090000",
+          "hash": "a029cd6658a8ac94c09e8d6d80b89854f3b15f23deb7265d7e3efde213260000",
+          "response": {
+            "id": 52,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "2e020000",
+          "hash": "87369f5c8822abe74c7255f32bcea976aca82119b402c911fc6943acdc962c00",
+          "response": {
+            "id": 53,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "ea050000",
+          "hash": "4a6909156cea1704d140a32d5fdda42c67ae4a586e559ffc80e3d9391ae20b00",
+          "response": {
+            "id": 54,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "8c160000",
+          "hash": "7b8ed434854f05a96b5295821e68531d203039a9ea34f86c7f1445b5868f2000",
+          "response": {
+            "id": 55,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "73180000",
+          "hash": "6d22a17eee36caf192a33639933bfd62785852ef15bbfd86d13b4d091e540200",
+          "response": {
+            "id": 56,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "87180000",
+          "hash": "bfac7d31d00f87c2c1304ebd594eff2b997bb40aad025eaae5a0d4e3510f0b00",
+          "response": {
+            "id": 57,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "a21a0000",
+          "hash": "eb7202a209303faf9b91b34723c8e1425ced4200431fd983a35791afb27e3000",
+          "response": {
+            "id": 58,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "4a1e0000",
+          "hash": "bb8ee80c2f35cd7e70361af9e8e15ba70c9e35d9de5c105a82403067a66c4100",
+          "response": {
+            "id": 59,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "9f1f0000",
+          "hash": "78c4ab0346c7390c4f6186190b266db286f44178d73f8be67e5c22c716332500",
+          "response": {
+            "id": 60,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "5f250000",
+          "hash": "2d2c0cbbb5437cc6a23ccf66b7bc3202de9b9d156a8a97cb073a2f155e0b0a00",
+          "response": {
+            "id": 61,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "e3270000",
+          "hash": "134b49691056f5f33314a0f4d5f5fbceb1c51165234a3834256abb4ccc9c3300",
+          "response": {
+            "id": 62,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "f5290000",
+          "hash": "f2b5e25c89cb19e397a0c92781a433c3855bfa081f4ecf1ad19dda8052141500",
+          "response": {
+            "id": 63,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "54310000",
+          "hash": "6aab18a66fbff0a11782cefcbff98cb786fda49a8ba7906786188b44bddd3600",
+          "response": {
+            "id": 64,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "bf320000",
+          "hash": "e19040c1d767f4cfa8fbbe3235c868a06cc124524f23b65cc6b158c6b6743b00",
+          "response": {
+            "id": 65,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "ad330000",
+          "hash": "1d9c9f5adf699c3a22ff4c895f3acdc63e3fc3c1926d0a38cfe4d783531b3400",
+          "response": {
+            "id": 66,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "c33a0000",
+          "hash": "90b554139f35c2e0b8da5678b02d48eb27d682193c214eb67e98ec8df0ea2b00",
+          "response": {
+            "id": 67,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "443d0000",
+          "hash": "ab208bea9131fb1f097a2affad59f65f84d84f8dc8e165130954f0a481231b00",
+          "response": {
+            "id": 68,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "d7490000",
+          "hash": "cec4b3fb630e6af59ef2da13a30553332b9f12614a0f1fa4550ff8990ee51400",
+          "response": {
+            "id": 69,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "934b0000",
+          "hash": "3aa43419b01909596b6bf3a4b67643a783e9cab03f1cf8e8d208b4f9db701800",
+          "response": {
+            "id": 70,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "624c0000",
+          "hash": "e1819456e9122f5118e6f16836512c0b57654ed15eead095ecaf6261cd062600",
+          "response": {
+            "id": 71,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "f9520000",
+          "hash": "bbe6f51df05cbdab80da2a0bb0dcf9317f01023db7f97ea494f8f2c1fe532d00",
+          "response": {
+            "id": 72,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "20550000",
+          "hash": "cab7c54fc8a63d347cdb5d7e2af484584e50e80deadcaf3d54063211db4d3000",
+          "response": {
+            "id": 73,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "8d560000",
+          "hash": "61866437c5bcefc4ad9889f4590f25d4474e081c65aeeb3dbdc5744ba6562200",
+          "response": {
+            "id": 74,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "a5590000",
+          "hash": "39bf64b8d2d925b76c42f193dd0b43945a4bd46cc2311cc7a1fcb8c8658c2500",
+          "response": {
+            "id": 75,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "f8590000",
+          "hash": "7848f7e35f1985f27ba4f4ab1449b7ec80955fe9c90d1552a9bfa5853e451800",
+          "response": {
+            "id": 76,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "105d0000",
+          "hash": "d6c2f0563be8cb13150058f8c6ab7fb1210f1b53da5a2798b05999ecf32e2800",
+          "response": {
+            "id": 77,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "b95d0000",
+          "hash": "068e1ebc0fe69da50f029c0872253fc0c59bfba288d65a5520188c0845fa1a00",
+          "response": {
+            "id": 78,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "1f000000",
+          "hash": "fc767ad19a3c414439977f5f364006a0392a4605ee460a7c861e612b78f70700",
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "c2030000",
+          "hash": "6a0cb4efbe725b95a958a94e1e5e59b890f55cdc922a85941da3e429aa5b1b00",
+          "response": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "52040000",
+          "hash": "22c564cdc0d0c4ba55e6240b9fa9ae3efd97b8fdf2b1f371cbed587ef1d54000",
+          "response": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "e9050000",
+          "hash": "ac95dfc0560dff468c9300dcd2c2dd291ffc5ba754ecf8eb19c43586d84d3f00",
+          "response": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "02070000",
+          "hash": "a30d05d029d2fd0e842ba8fd8c0b845c4ae0488d64ede14349044d8356062500",
+          "response": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "2c080000",
+          "hash": "e422786878a26b9c31fb498a92eb359fc7685848d0da9f469fce13ace7652e00",
+          "response": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "430e0000",
+          "hash": "4ebde5f74f26dd15511bdf0aaeeec6ef51605a87e67639ebab64528bb25c0d00",
+          "response": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "b4170000",
+          "hash": "371030355c1662b9c9c1d93c93e248f127bf32248510f994ea4b2a3dfd2d1b00",
+          "response": {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "67190000",
+          "hash": "b7ee3d988f05b04aa4769dde165339c9bb9902f7e07a90876060d3b5c4861b00",
+          "response": {
+            "id": 10,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "d61a0000",
+          "hash": "eb599cab0b5d73fdd9c06652d2bf1248ce4f187dd30d1b32d70e7d73bf474000",
+          "response": {
+            "id": 11,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "751b0000",
+          "hash": "c5dd2b90beede4e69b06506ef1fd0633b6756f760fa635e9e601e875ca383100",
+          "response": {
+            "id": 12,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "0f1e0000",
+          "hash": "11ae238fc62340637cc1420908f54bd658583ca1e114461faf34566e31291300",
+          "response": {
+            "id": 13,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "57200000",
+          "hash": "11ccd5709dd5a025cf9fb7339fa79cbf734a669c366be8629cfca8fdb2154000",
+          "response": {
+            "id": 14,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "c3200000",
+          "hash": "fdc7f7c5d653f4740aadbf9d26f09d7cbbec1d95d50f8210f50f0213160f0700",
+          "response": {
+            "id": 15,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "41210000",
+          "hash": "3de9a7652f7a466f65b016cb78c0d18851be89115f7b3caa4b7b8d6f64af3800",
+          "response": {
+            "id": 16,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "5a230000",
+          "hash": "fdef5105ab0a7d8d91e5e7a3e2998bb1d8df164b398a57795bcc5850c6de2300",
+          "response": {
+            "id": 17,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "0d260000",
+          "hash": "6771719d423051db3c42281c4a44c8832526f37df4a2d71d10967e0912800300",
+          "response": {
+            "id": 18,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "3a260000",
+          "hash": "86fe83d40174cd8872ed68bc95e68204db6c6eac2b54e8f26d9a0d0143c91f00",
+          "response": {
+            "id": 19,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "82270000",
+          "hash": "8931c379c796e9439b10869f03ecb6be5c1de52170e395b25fe09e12d3be0e00",
+          "response": {
+            "id": 20,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "2f2c0000",
+          "hash": "dcea3dc64c8eac2c0b3454e4004879c6d47b4dfc4d865cc38af26d8f24792f00",
+          "response": {
+            "id": 21,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "d93d0000",
+          "hash": "265eda81a277365bfe46bb21b7eb7e34c0af19b36494d399ecf77ce2bbfd3400",
+          "response": {
+            "id": 22,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "e3470000",
+          "hash": "5437269b50621ac45b0ce52964e25cbcd3b73f0324630c2b4ea54cece19e2c00",
+          "response": {
+            "id": 23,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "fc490000",
+          "hash": "2a5c90f8d7afcfc4222643879a7c62ccdfae26ee69ae31d391928ec06c6e1600",
+          "response": {
+            "id": 24,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "344c0000",
+          "hash": "9e4d9c76be81d9598c5b376baf60f50ec85b047e6a8e7d810d87c1f4fbf93f00",
+          "response": {
+            "id": 25,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "7c4d0000",
+          "hash": "122e25bde742725caf970da24fe1cc9ee18d4c33be723d5ce741d09f6caf1500",
+          "response": {
+            "id": 26,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "fd030000",
+          "hash": "06277d5b80234487c7b7668f19257ab642b97d52ba981d8cf9aad4bd2d031900",
+          "response": {
+            "id": 27,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "a7040000",
+          "hash": "8d5daccd4a8a11fd978cce7502c387748a2993d840656d5d52cb9d71110a0400",
+          "response": {
+            "id": 28,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "ea050000",
+          "hash": "b4e480e85dd35967827d56606f400a1214eb65cb75df620af3605cbacfcd0200",
+          "response": {
+            "id": 29,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "1a090000",
+          "hash": "c4ab4ba9e57f877061cc1f007d3b107eb0090864ba8a145a43219daf0ac13400",
+          "response": {
+            "id": 30,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "7d0a0000",
+          "hash": "aa384248bd3580617ee1e8366565fade70f7c52b5c91a70680a95c8d81741900",
+          "response": {
+            "id": 31,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "20130000",
+          "hash": "6ee42e757d886a486857db0bc44e7565d3279288a664bf2d38cede96ac1b2e00",
+          "response": {
+            "id": 32,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "5",
+          "height": 14,
+          "nonce": "0a020000",
+          "hash": "e880999f5bc3fcbef3e515366bc05301fc8e9d2bc8e3e1466a4099a030f21000",
+          "response": {
+            "id": 33,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        }
+      ],
+      "attempts": [
+        {
+          "job_id": "1",
+          "height": 1,
+          "nonce": "e9010000",
+          "hash": "34b0dc3ddd3ed9b0569ca42c101317f2a41cc9294629818ca397feec64f70700",
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "3",
+          "height": 3,
+          "nonce": "35010000",
+          "hash": "279ba9f8343713358ab189d59636ab3c8cd712739f2c38941a72718fdb391f00",
+          "response": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "4",
+          "height": 4,
+          "nonce": "cb000000",
+          "hash": "6a76f081735f9b19a2bb7127f37c4d013ffa108c6e03cef3a65d59317bbd3700",
+          "response": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "5",
+          "height": 5,
+          "nonce": "04060000",
+          "hash": "04178408f4e8c8ed14b5e45da6b48e6b58cf3eabae0fa5a10b666a9b21f40500",
+          "response": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "6",
+          "height": 6,
+          "nonce": "d8000000",
+          "hash": "7e63fd5206eccfad7481f41cd4f8fb78fa0b9b15ccd11898d549d1a961401b00",
+          "response": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "8",
+          "height": 8,
+          "nonce": "da010000",
+          "hash": "d89cc1288ce43b7df90ebbbcfb1951ceeef2a461a9b51593898bdb1239641b00",
+          "response": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "8",
+          "height": 8,
+          "nonce": "bb0c0000",
+          "hash": "31fc7dbca5f085a62e4a3cfe15946e77beb235173c04d05e3998eaba0cbc0700",
+          "response": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "76000000",
+          "hash": "89be419ba3ebe3a68f1dd8c67936c80e9883989064b7610fe0cfeb093bba4000",
+          "response": {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "51040000",
+          "hash": "e29109c9f80f31e5fbff2db182ffcef8ef3d568272e6efb69b7edcae9a6b2100",
+          "response": {
+            "id": 10,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "96070000",
+          "hash": "e92728175862d693fd0f45624d60d1b04fbc87ef8cbb73ae1f3f42dedaf22400",
+          "response": {
+            "id": 11,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "14080000",
+          "hash": "93be333bc4053b30e5943ffb6253e4b59a9c350747db9d57a1d1510aa0312000",
+          "response": {
+            "id": 12,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "fb0b0000",
+          "hash": "437fb248255f88b96259c0c2d7c7ef608d02e13b907c58f2f4ee4ece111d1d00",
+          "response": {
+            "id": 13,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "93130000",
+          "hash": "b147be049e4f9bbfacfc21835da7486cbde226e0c24b57c9c6d2f85b76a50000",
+          "response": {
+            "id": 14,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "93130000",
+          "hash": "b147be049e4f9bbfacfc21835da7486cbde226e0c24b57c9c6d2f85b76a50000",
+          "response": {
+            "id": 15,
+            "jsonrpc": "2.0",
+            "error": {
+              "message": "Submit failed"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "36160000",
+          "hash": "32b3acb923b18669bfbb191e11a2e83a5846b688f005f4de77ec77d618d73d00",
+          "response": {
+            "id": 16,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "1c1a0000",
+          "hash": "43191be69fc57a340f95cc651566a6bdf147ed2ec484769ff7f5c5ad87e03c00",
+          "response": {
+            "id": 17,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "161f0000",
+          "hash": "500bb706d7a787d3e0db7a232a1c6e5b8a9f27e3e1d6b2b00da11b5101ed2a00",
+          "response": {
+            "id": 18,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "50290000",
+          "hash": "45e93e8f2ca317bb8f36d0871585aa34e131f6f58db2b3b6f9170f7b5b343e00",
+          "response": {
+            "id": 19,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "262b0000",
+          "hash": "605d1b238a7177797f9cb8dea6c7a0dd90be945438e099a474e75e3833023300",
+          "response": {
+            "id": 20,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "81330000",
+          "hash": "a44923b1f72bb40f434ccc755e564312e3a2d6397dbe957633eb12cb20cd0f00",
+          "response": {
+            "id": 21,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "c13a0000",
+          "hash": "495edfffe5d6946dbe4373e26b5b53173bc49b85a30fa2fb2cf870c30b5f1900",
+          "response": {
+            "id": 22,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "023b0000",
+          "hash": "377c141afff42987a4da013583a9a7936675090e3fef85015bacb54ef1bc2900",
+          "response": {
+            "id": 23,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "b23c0000",
+          "hash": "707b99ad5f1401091e9d6ccc0df19bb0352ac640de65ead3ca11fc8c71d62000",
+          "response": {
+            "id": 24,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "003e0000",
+          "hash": "7c7932b35044d7d3ef3aa03e4fd1d52fb8ad1f1f17c2bcfa0108bfb34a591800",
+          "response": {
+            "id": 25,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "473f0000",
+          "hash": "db9fe2d4ca051dfbc2648a081e8523b4c07f5475f31319e4c8a6e650eca70f00",
+          "response": {
+            "id": 26,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "19410000",
+          "hash": "ac624a328f5a6869d325ceacfc7741bd373cac7c20c28df5c3194ae83e202400",
+          "response": {
+            "id": 27,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "61440000",
+          "hash": "81ca5e9cc13c291daa97cb42f80180df000c064d77f673416b54d8ab1c060400",
+          "response": {
+            "id": 28,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "7a450000",
+          "hash": "df4946415a4bf7d8e93935955fec0b31779a0f8a4841dc88849c03d695062400",
+          "response": {
+            "id": 29,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "90470000",
+          "hash": "e00e7f39c6dc25747c115ea59925a400112a08ff90dfddc3f954267bf0860600",
+          "response": {
+            "id": 30,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "13490000",
+          "hash": "9c0017666f2d4ec678fab4eb57464b00e0f2a73c61875769957b0fe8dcfc1800",
+          "response": {
+            "id": 31,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "054a0000",
+          "hash": "5df80a66a3b7842750c1c1d770aecbfc1ab1198838efeeab6056c6d85d342500",
+          "response": {
+            "id": 32,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "53500000",
+          "hash": "a918090d08076ab721bb1fcd09c95fbec9c5ec26236214af83455a13ae531e00",
+          "response": {
+            "id": 33,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "cd520000",
+          "hash": "8fd46e94aa1be6635ebcd11fae3c6e04288912cdf072cfa039375645fe452c00",
+          "response": {
+            "id": 34,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "ee540000",
+          "hash": "619648d8df05ecbb7f9ec41a48d62aa01b29a3be48f271ebaab6839415c43700",
+          "response": {
+            "id": 35,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "6a580000",
+          "hash": "ce92bc0d23515afb8fc69824f2a9bbaca7c0abce92809d0c09875128e92e3800",
+          "response": {
+            "id": 36,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "9d5a0000",
+          "hash": "934cfb8fa2bf49b824617d42c794c664c72c376882f61efcd376aa4cef030500",
+          "response": {
+            "id": 37,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "2e5d0000",
+          "hash": "a328d36bee79b813ca77071ef20444d25e9b17ba1b947411912055c31bfe1300",
+          "response": {
+            "id": 38,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "665d0000",
+          "hash": "1490640aef38861da60eea1fc3751fa719788fff4f1d480d28a901b89f6b3100",
+          "response": {
+            "id": 39,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "f6620000",
+          "hash": "ffba93466e30141b2c2762e62c5956ebefb62434abd1ba00f8fbca0a1fb70f00",
+          "response": {
+            "id": 40,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "04670000",
+          "hash": "b3abe74af1cfa8adb009e6bc3ff3b42d5a873fb5f3e255e1afa52edb48af2c00",
+          "response": {
+            "id": 41,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "586b0000",
+          "hash": "d50a10923185349f4ba22cb03ef5fb75f0211e7224de84f0abedee0b01570300",
+          "response": {
+            "id": 42,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "066d0000",
+          "hash": "1736fc3aa4757f3b1ba03bcbe7c3b00653f12472c46a6147cd0cc141f1513c00",
+          "response": {
+            "id": 43,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "d7750000",
+          "hash": "3e35a9fafd1f8a69bdfe919ec58456b776480a0bef4ac95f7faf239c57ca4000",
+          "response": {
+            "id": 44,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "167a0000",
+          "hash": "2b2de66285c501a3fea02501f96cb0f5c302d19ea1a001bf9081dfade00f3100",
+          "response": {
+            "id": 45,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "d",
+          "height": 10,
+          "nonce": "1d810000",
+          "hash": "955b4ccfedbd760b34465ec763cf75d1a82d1450cb1179a00ecdad2ceb9a0100",
+          "response": {
+            "id": 46,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "3f040000",
+          "hash": "ef718323e9e6f8dbc1c259d5d529173ba947b5abc5fc22a8117aacd65a3f0d00",
+          "response": {
+            "id": 47,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "bd040000",
+          "hash": "f1dd7745889b469ede9a926ad3cb5c154962806532eedcdcffe02f736a0f2200",
+          "response": {
+            "id": 48,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "11050000",
+          "hash": "974b79abb8690b3111737dec90df3021677a676c5300013ee34b098d81992400",
+          "response": {
+            "id": 49,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "6d060000",
+          "hash": "e1e066950bd4f5b9db44e63691446ac79dc7f9aef1af3f2d8c55eb997a164100",
+          "response": {
+            "id": 50,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "87060000",
+          "hash": "bd675b2f962a989d323327178790b149b00d64a16f15755aa451e9361d2e2300",
+          "response": {
+            "id": 51,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "f",
+          "height": 11,
+          "nonce": "98090000",
+          "hash": "a029cd6658a8ac94c09e8d6d80b89854f3b15f23deb7265d7e3efde213260000",
+          "response": {
+            "id": 52,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "2e020000",
+          "hash": "87369f5c8822abe74c7255f32bcea976aca82119b402c911fc6943acdc962c00",
+          "response": {
+            "id": 53,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "ea050000",
+          "hash": "4a6909156cea1704d140a32d5fdda42c67ae4a586e559ffc80e3d9391ae20b00",
+          "response": {
+            "id": 54,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "8c160000",
+          "hash": "7b8ed434854f05a96b5295821e68531d203039a9ea34f86c7f1445b5868f2000",
+          "response": {
+            "id": 55,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "73180000",
+          "hash": "6d22a17eee36caf192a33639933bfd62785852ef15bbfd86d13b4d091e540200",
+          "response": {
+            "id": 56,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "87180000",
+          "hash": "bfac7d31d00f87c2c1304ebd594eff2b997bb40aad025eaae5a0d4e3510f0b00",
+          "response": {
+            "id": 57,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "a21a0000",
+          "hash": "eb7202a209303faf9b91b34723c8e1425ced4200431fd983a35791afb27e3000",
+          "response": {
+            "id": 58,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "4a1e0000",
+          "hash": "bb8ee80c2f35cd7e70361af9e8e15ba70c9e35d9de5c105a82403067a66c4100",
+          "response": {
+            "id": 59,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "9f1f0000",
+          "hash": "78c4ab0346c7390c4f6186190b266db286f44178d73f8be67e5c22c716332500",
+          "response": {
+            "id": 60,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "5f250000",
+          "hash": "2d2c0cbbb5437cc6a23ccf66b7bc3202de9b9d156a8a97cb073a2f155e0b0a00",
+          "response": {
+            "id": 61,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "e3270000",
+          "hash": "134b49691056f5f33314a0f4d5f5fbceb1c51165234a3834256abb4ccc9c3300",
+          "response": {
+            "id": 62,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "f5290000",
+          "hash": "f2b5e25c89cb19e397a0c92781a433c3855bfa081f4ecf1ad19dda8052141500",
+          "response": {
+            "id": 63,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "54310000",
+          "hash": "6aab18a66fbff0a11782cefcbff98cb786fda49a8ba7906786188b44bddd3600",
+          "response": {
+            "id": 64,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "bf320000",
+          "hash": "e19040c1d767f4cfa8fbbe3235c868a06cc124524f23b65cc6b158c6b6743b00",
+          "response": {
+            "id": 65,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "ad330000",
+          "hash": "1d9c9f5adf699c3a22ff4c895f3acdc63e3fc3c1926d0a38cfe4d783531b3400",
+          "response": {
+            "id": 66,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "c33a0000",
+          "hash": "90b554139f35c2e0b8da5678b02d48eb27d682193c214eb67e98ec8df0ea2b00",
+          "response": {
+            "id": 67,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "443d0000",
+          "hash": "ab208bea9131fb1f097a2affad59f65f84d84f8dc8e165130954f0a481231b00",
+          "response": {
+            "id": 68,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "d7490000",
+          "hash": "cec4b3fb630e6af59ef2da13a30553332b9f12614a0f1fa4550ff8990ee51400",
+          "response": {
+            "id": 69,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "934b0000",
+          "hash": "3aa43419b01909596b6bf3a4b67643a783e9cab03f1cf8e8d208b4f9db701800",
+          "response": {
+            "id": 70,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "624c0000",
+          "hash": "e1819456e9122f5118e6f16836512c0b57654ed15eead095ecaf6261cd062600",
+          "response": {
+            "id": 71,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "f9520000",
+          "hash": "bbe6f51df05cbdab80da2a0bb0dcf9317f01023db7f97ea494f8f2c1fe532d00",
+          "response": {
+            "id": 72,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "20550000",
+          "hash": "cab7c54fc8a63d347cdb5d7e2af484584e50e80deadcaf3d54063211db4d3000",
+          "response": {
+            "id": 73,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "8d560000",
+          "hash": "61866437c5bcefc4ad9889f4590f25d4474e081c65aeeb3dbdc5744ba6562200",
+          "response": {
+            "id": 74,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "a5590000",
+          "hash": "39bf64b8d2d925b76c42f193dd0b43945a4bd46cc2311cc7a1fcb8c8658c2500",
+          "response": {
+            "id": 75,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "f8590000",
+          "hash": "7848f7e35f1985f27ba4f4ab1449b7ec80955fe9c90d1552a9bfa5853e451800",
+          "response": {
+            "id": 76,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "105d0000",
+          "hash": "d6c2f0563be8cb13150058f8c6ab7fb1210f1b53da5a2798b05999ecf32e2800",
+          "response": {
+            "id": 77,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "12",
+          "height": 12,
+          "nonce": "b95d0000",
+          "hash": "068e1ebc0fe69da50f029c0872253fc0c59bfba288d65a5520188c0845fa1a00",
+          "response": {
+            "id": 78,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "1f000000",
+          "hash": "fc767ad19a3c414439977f5f364006a0392a4605ee460a7c861e612b78f70700",
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "c2030000",
+          "hash": "6a0cb4efbe725b95a958a94e1e5e59b890f55cdc922a85941da3e429aa5b1b00",
+          "response": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "52040000",
+          "hash": "22c564cdc0d0c4ba55e6240b9fa9ae3efd97b8fdf2b1f371cbed587ef1d54000",
+          "response": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "e9050000",
+          "hash": "ac95dfc0560dff468c9300dcd2c2dd291ffc5ba754ecf8eb19c43586d84d3f00",
+          "response": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "02070000",
+          "hash": "a30d05d029d2fd0e842ba8fd8c0b845c4ae0488d64ede14349044d8356062500",
+          "response": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "2c080000",
+          "hash": "e422786878a26b9c31fb498a92eb359fc7685848d0da9f469fce13ace7652e00",
+          "response": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "430e0000",
+          "hash": "4ebde5f74f26dd15511bdf0aaeeec6ef51605a87e67639ebab64528bb25c0d00",
+          "response": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "b4170000",
+          "hash": "371030355c1662b9c9c1d93c93e248f127bf32248510f994ea4b2a3dfd2d1b00",
+          "response": {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "67190000",
+          "hash": "b7ee3d988f05b04aa4769dde165339c9bb9902f7e07a90876060d3b5c4861b00",
+          "response": {
+            "id": 10,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "d61a0000",
+          "hash": "eb599cab0b5d73fdd9c06652d2bf1248ce4f187dd30d1b32d70e7d73bf474000",
+          "response": {
+            "id": 11,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "751b0000",
+          "hash": "c5dd2b90beede4e69b06506ef1fd0633b6756f760fa635e9e601e875ca383100",
+          "response": {
+            "id": 12,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "0f1e0000",
+          "hash": "11ae238fc62340637cc1420908f54bd658583ca1e114461faf34566e31291300",
+          "response": {
+            "id": 13,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "57200000",
+          "hash": "11ccd5709dd5a025cf9fb7339fa79cbf734a669c366be8629cfca8fdb2154000",
+          "response": {
+            "id": 14,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "c3200000",
+          "hash": "fdc7f7c5d653f4740aadbf9d26f09d7cbbec1d95d50f8210f50f0213160f0700",
+          "response": {
+            "id": 15,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "41210000",
+          "hash": "3de9a7652f7a466f65b016cb78c0d18851be89115f7b3caa4b7b8d6f64af3800",
+          "response": {
+            "id": 16,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "5a230000",
+          "hash": "fdef5105ab0a7d8d91e5e7a3e2998bb1d8df164b398a57795bcc5850c6de2300",
+          "response": {
+            "id": 17,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "0d260000",
+          "hash": "6771719d423051db3c42281c4a44c8832526f37df4a2d71d10967e0912800300",
+          "response": {
+            "id": 18,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "3a260000",
+          "hash": "86fe83d40174cd8872ed68bc95e68204db6c6eac2b54e8f26d9a0d0143c91f00",
+          "response": {
+            "id": 19,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "82270000",
+          "hash": "8931c379c796e9439b10869f03ecb6be5c1de52170e395b25fe09e12d3be0e00",
+          "response": {
+            "id": 20,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "2f2c0000",
+          "hash": "dcea3dc64c8eac2c0b3454e4004879c6d47b4dfc4d865cc38af26d8f24792f00",
+          "response": {
+            "id": 21,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "d93d0000",
+          "hash": "265eda81a277365bfe46bb21b7eb7e34c0af19b36494d399ecf77ce2bbfd3400",
+          "response": {
+            "id": 22,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "e3470000",
+          "hash": "5437269b50621ac45b0ce52964e25cbcd3b73f0324630c2b4ea54cece19e2c00",
+          "response": {
+            "id": 23,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "fc490000",
+          "hash": "2a5c90f8d7afcfc4222643879a7c62ccdfae26ee69ae31d391928ec06c6e1600",
+          "response": {
+            "id": 24,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "344c0000",
+          "hash": "9e4d9c76be81d9598c5b376baf60f50ec85b047e6a8e7d810d87c1f4fbf93f00",
+          "response": {
+            "id": 25,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "7c4d0000",
+          "hash": "122e25bde742725caf970da24fe1cc9ee18d4c33be723d5ce741d09f6caf1500",
+          "response": {
+            "id": 26,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "fd030000",
+          "hash": "06277d5b80234487c7b7668f19257ab642b97d52ba981d8cf9aad4bd2d031900",
+          "response": {
+            "id": 27,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "a7040000",
+          "hash": "8d5daccd4a8a11fd978cce7502c387748a2993d840656d5d52cb9d71110a0400",
+          "response": {
+            "id": 28,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "ea050000",
+          "hash": "b4e480e85dd35967827d56606f400a1214eb65cb75df620af3605cbacfcd0200",
+          "response": {
+            "id": 29,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "1a090000",
+          "hash": "c4ab4ba9e57f877061cc1f007d3b107eb0090864ba8a145a43219daf0ac13400",
+          "response": {
+            "id": 30,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "7d0a0000",
+          "hash": "aa384248bd3580617ee1e8366565fade70f7c52b5c91a70680a95c8d81741900",
+          "response": {
+            "id": 31,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "20130000",
+          "hash": "6ee42e757d886a486857db0bc44e7565d3279288a664bf2d38cede96ac1b2e00",
+          "response": {
+            "id": 32,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "5",
+          "height": 14,
+          "nonce": "0a020000",
+          "hash": "e880999f5bc3fcbef3e515366bc05301fc8e9d2bc8e3e1466a4099a030f21000",
+          "response": {
+            "id": 33,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "5",
+          "height": 14,
+          "nonce": "efbeadde",
+          "hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "response": {
+            "id": 34,
+            "jsonrpc": "2.0",
+            "error": {
+              "message": "Invalid PoW"
+            }
+          },
+          "meets_100000": false
+        }
+      ],
+      "error": null,
+      "duplicate": {
+        "id": 15,
+        "jsonrpc": "2.0",
+        "error": {
+          "message": "Submit failed"
+        }
+      }
+    },
+    {
+      "name": "miner1-reconnected",
+      "hashes": 101626,
+      "accepted": [
+        {
+          "job_id": "2",
+          "height": 2,
+          "nonce": "53000000",
+          "hash": "5d71fd12f8c02eeebfa04851d3579dffd0c58ad9661c6c1567bee489742c2600",
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "7",
+          "height": 7,
+          "nonce": "70000000",
+          "hash": "47194fc06a0cd47dbb4cf79a67fb4ff9456eaa90e643b3a7e122742e95c02c00",
+          "response": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "8",
+          "height": 8,
+          "nonce": "e0040000",
+          "hash": "faed336d6518d177c0221799f999e4f5fa5545d350324b73b95eab1873aa1b00",
+          "response": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "8",
+          "height": 8,
+          "nonce": "3b0b0000",
+          "hash": "040fb30d57c2026abc4b301a62c5ea7e7fda9a5138e208e80412ce7e754b3500",
+          "response": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "af070000",
+          "hash": "75bb746f38ffab2a37869817c072a4676ada38ef68ef3ffd3953d4e487832400",
+          "response": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "12080000",
+          "hash": "1f8bd62d883aa0edf5ba79dcbab6aa8aded045b6b5f2a0f60e25bdbca0213c00",
+          "response": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "ba090000",
+          "hash": "2b1bc44ec2e69c19366eec453c8cc9739d78fd324285c0c200aec51545032600",
+          "response": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "140a0000",
+          "hash": "33a8eda6377919aae96b40f6afe972589c72da732086712f2ed0fad61e371300",
+          "response": {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "c40a0000",
+          "hash": "0e950430e5457ec7b2f10eda70303ed1d4907e08655fc6fba2d653d311b41300",
+          "response": {
+            "id": 10,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "7b100000",
+          "hash": "36212a5632d2dec58c5ae9f6bbd98084bd022552933f18dc2390f541fef93000",
+          "response": {
+            "id": 11,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "5d000000",
+          "hash": "31d81e62fc4db76b6e744745c6e4012c41eefb34eb545b0cb9f0c18183131300",
+          "response": {
+            "id": 12,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "f3040000",
+          "hash": "9e507d6da6ab4c5d5cd18dc23583f95c35ae4765268e403dec0b0f3759562800",
+          "response": {
+            "id": 13,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "f4060000",
+          "hash": "fa2b94f035bc986cc7a168966df6b7a8f6714fc2965b5a2ae96294492a100e00",
+          "response": {
+            "id": 14,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "0c0d0000",
+          "hash": "7430f910b34591c8b523777baaa8f13c112fda7ffb6c5ef5ffff77d69b8e2800",
+          "response": {
+            "id": 15,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "72140000",
+          "hash": "9577a6fc5b6649ef2787b0b64423dc4d2aa79f5a6ed3fc8528fd24be59972000",
+          "response": {
+            "id": 16,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "b3140000",
+          "hash": "a020068ecc50a8caeb45bcc3f142b8e87377e40c93e7d66885f379fc65981300",
+          "response": {
+            "id": 17,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "38180000",
+          "hash": "762a767401afdd1889638f7883d36102fef4c5a812f0c313089bef5da5752200",
+          "response": {
+            "id": 18,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "52210000",
+          "hash": "e89a69add97f1f66fe9891a24b649d9826ea3b8ef76948ccaf424ae5ca7c1100",
+          "response": {
+            "id": 19,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "9f240000",
+          "hash": "9b015264ee050f55ed92576286165c1f664ddc21c17105b235463bb33cef0800",
+          "response": {
+            "id": 20,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "c8300000",
+          "hash": "995bf61c7b594ececef69a01c3983caa9cc01d5405b3fdc5b0f76dd152250b00",
+          "response": {
+            "id": 21,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "cc350000",
+          "hash": "93e8192db15594e22bf4eb77c03cd7717f3d0cb4ba53a4fc93706cd929963300",
+          "response": {
+            "id": 22,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "0d360000",
+          "hash": "4aabbca183c4f0e656574f0d15e7bc5b1384e1d1e48700ec8fe40ab5d9b50c00",
+          "response": {
+            "id": 23,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "0d3e0000",
+          "hash": "3e57f83755608da3e71a67059655699b8ea26d76303bd4a627360e2b1cfa0b00",
+          "response": {
+            "id": 24,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "5f3f0000",
+          "hash": "109f1d824967687d114bbdb87bcb0e85aa368e1ba293b29b139b405c614f3700",
+          "response": {
+            "id": 25,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "46420000",
+          "hash": "2e20da308dc86f78e0acc7f43d3d9f2561727ffb1953877f11fef9b327f93600",
+          "response": {
+            "id": 26,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "41480000",
+          "hash": "a1d741c84e06d701019a541e5086ac2145242d1b5a1889ca284a368b23b31100",
+          "response": {
+            "id": 27,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "32560000",
+          "hash": "0ff8d9106f9505543384a40cd399f027d6b6f0175e405f49ffd389ef18772a00",
+          "response": {
+            "id": 28,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "32570000",
+          "hash": "98e4ba07ab6161b8e498e6767e53ec465eb059a7e3e9df2069452663c7950b00",
+          "response": {
+            "id": 29,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "a8570000",
+          "hash": "d5cdcfee89468e5e4f25f816bf8245410d1f743ef3a05b792a26fe62fc453900",
+          "response": {
+            "id": 30,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "d0580000",
+          "hash": "b2c1d6eb97341b39c10af6a8866f617391db44a438238ef00ada6aaa4da23700",
+          "response": {
+            "id": 31,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "c85a0000",
+          "hash": "c6ce87d001bca93da19314d72343eeca9345d8ecf4645829e18bcd6700e72d00",
+          "response": {
+            "id": 32,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "cd5f0000",
+          "hash": "14e0e2422600963ec6c9fa89b55c4ea7dc845a9f009ed5ac95a27f9062312f00",
+          "response": {
+            "id": 33,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "b7600000",
+          "hash": "2007afbb82de28676194cf185b9a72b4ec5d6301cb4d1e13c154cc8ca1c61500",
+          "response": {
+            "id": 34,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "d1630000",
+          "hash": "816dfbcb3d3bb45d291d3fd24d633014eb85b1b70ab32a0c0dfd1a57fad90b00",
+          "response": {
+            "id": 35,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "81650000",
+          "hash": "dd5b940e2aae05176c62feffb5c7511ee2958d4c9efa62da3f3fac11bc971700",
+          "response": {
+            "id": 36,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "41660000",
+          "hash": "60cc9de56453e56d8add418ccb8925316c37095f291525a6110553b448403d00",
+          "response": {
+            "id": 37,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "5f690000",
+          "hash": "760a6d8073461b81beaf0677c8cf63dc7b781a6214710cbd99c0160ae3b62200",
+          "response": {
+            "id": 38,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "8f6b0000",
+          "hash": "9224b05f280b01af9099d2af24c05ddbcd3efea66fa39f760ceebd47f32a1500",
+          "response": {
+            "id": 39,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "9f6d0000",
+          "hash": "60576c51ac02c360b49ae96bbce1bbeac6e4e0d9368bb19f3510398ed0e42800",
+          "response": {
+            "id": 40,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "516e0000",
+          "hash": "44cb0d384f4e7b4d4655803da8982c215f2735b1bd01c8ef645e278b70ef1a00",
+          "response": {
+            "id": 41,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "756e0000",
+          "hash": "ab470c963a7cb68db323f0dc879aae1a7d8a21ab909aa1748bc32dbb69871500",
+          "response": {
+            "id": 42,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "9b6f0000",
+          "hash": "d458986bfaf8a2feff12b643b206d143779f27c0e069c04f540d6d683d740b00",
+          "response": {
+            "id": 43,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "20700000",
+          "hash": "8cdab549167f33ee111608beecc8f6a8204369054f2090d62d9c23ee11390400",
+          "response": {
+            "id": 44,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "00740000",
+          "hash": "f816f2578afcc0c40b464684cb3960f597b8cbec10f22ffd32b1f7fb51b82f00",
+          "response": {
+            "id": 45,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "ce760000",
+          "hash": "2f72114e41e5558abdad451a4130fa63e39889f3d8168f84b3e155179aec1100",
+          "response": {
+            "id": 46,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "207a0000",
+          "hash": "1c336816d4542b124b0cdb055b317f7a20f879da5c6b000fd88af8db750b1500",
+          "response": {
+            "id": 47,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "127b0000",
+          "hash": "d3e30d6bd98abf1b8d5b0e7ea7ab1098f1d3e44952f4e3422b6b076804341300",
+          "response": {
+            "id": 48,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "067c0000",
+          "hash": "fafac5e4f0d44a56d7cccb3e593d06d2a4a3e46af746b11d60705fda9a871000",
+          "response": {
+            "id": 49,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "037f0000",
+          "hash": "fcf842892b2c855ef8ed848a9a96384df91c14e31d58c1e8b45f8dc2a3680700",
+          "response": {
+            "id": 50,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "c0010000",
+          "hash": "b70fe8ca05a26f7158e88646ee90e7605c12e661566da9331f7a0c3b54fa3400",
+          "response": {
+            "id": 51,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "8d030000",
+          "hash": "987f01e8eba640186c1af7f7c4b82b6d0ae9da904381ec71a2fd2f5528871100",
+          "response": {
+            "id": 52,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "ce0d0000",
+          "hash": "081e715e04695fb49dfeb12ea71647cf69a60f0fac70d1d6eac9d54e1aba2c00",
+          "response": {
+            "id": 53,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "5d160000",
+          "hash": "536d4c815c3d562394a4819839aa30c6bca07ee3aaefb22fa1e830412a7a3a00",
+          "response": {
+            "id": 54,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "13270000",
+          "hash": "4e8226949de77bc59d59a90f4624637c7375a9759698a26d8890775ecc162100",
+          "response": {
+            "id": 55,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "78270000",
+          "hash": "60eb3a43a43ac468db23297c6643c61b13ba6d16c9cb280aa3bedf64129a3900",
+          "response": {
+            "id": 56,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "78290000",
+          "hash": "dbe8149b4587b2095b460c2acb6c437b18fc8adff0d4206a4d51c01af5052d00",
+          "response": {
+            "id": 57,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "952e0000",
+          "hash": "a05093ff5849d4cf5fe1f18957755adbb245d172023d7e87b276605db0983900",
+          "response": {
+            "id": 58,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "74310000",
+          "hash": "0d753f8f7519bb126f44d53f7bd310a84310bcc475607ac97de773398fb13800",
+          "response": {
+            "id": 59,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "08330000",
+          "hash": "bdc7fa65a264a3eaa77c715bb2fafa2e8866814ffa82eb3cfa65d1fb88e60000",
+          "response": {
+            "id": 60,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "67350000",
+          "hash": "538abf8cd2b20b1d2727879b927bd656c1af42d7bc3e33e63d100a0afee11000",
+          "response": {
+            "id": 61,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "99380000",
+          "hash": "3396027679157e55db04b726cdb4b2deadcc63995d1085d0b848e5be1b762900",
+          "response": {
+            "id": 62,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "88410000",
+          "hash": "5b28b3640b955705b9f2c317beb4e38881996000b62abd7b210a615f76901f00",
+          "response": {
+            "id": 63,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "45420000",
+          "hash": "a6bd41d0a4f71e7093ff3941c25e2909710f1613e71d619f161986eeba633900",
+          "response": {
+            "id": 64,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "aa490000",
+          "hash": "b9716f75ef5b60d43bdcbf915a6f9051573787d973b35a50213d1bdbcdb01e00",
+          "response": {
+            "id": 65,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "bf4a0000",
+          "hash": "9fd2a1be7662bfa775b585dc342db24396476200b130dfaaf980380a28f93800",
+          "response": {
+            "id": 66,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "244c0000",
+          "hash": "96a2c9f308658f1f198cd6b4cb5fbeca31b629fa68c479e8fc56d7b3ef012d00",
+          "response": {
+            "id": 67,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "4c540000",
+          "hash": "beeeab8c35db97277818224706330836726504937ace0a3822b80c2a16e31f00",
+          "response": {
+            "id": 68,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "1b550000",
+          "hash": "283974db67f540444689a895a4e3b237577da5456203e80ac7097873a5363e00",
+          "response": {
+            "id": 69,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "5e5b0000",
+          "hash": "953d9517001cdea818793f0320db1a42da533106379b8f4dedcd67bda4a93b00",
+          "response": {
+            "id": 70,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "3d5f0000",
+          "hash": "504d7b239475392852ab6fd2b8bd366a34d15690fabe589a34399e258f840000",
+          "response": {
+            "id": 71,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "eb000000",
+          "hash": "b24804f028348e263c55b345b1ccd597b1317da2f942472709c1c560a5af1800",
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "e30b0000",
+          "hash": "c13f0451d602b600df84b0979d65f48dd48d8d8d70eceb13b38aa90020502e00",
+          "response": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "51120000",
+          "hash": "33207f0ec5dc1f3e3f3e13379c8faf98c7a7862b91371b2ed31abbb9482f2600",
+          "response": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "df130000",
+          "hash": "3857ed70a9c1d4469534d9bd396d8823c9be9cf048455e5e2c57ab9622581300",
+          "response": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "4b140000",
+          "hash": "2e49efc9869e079da435f7b6848b42969c8f8eccec6b8be649459129889e0800",
+          "response": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "93140000",
+          "hash": "0790fbf65e9e2198232350ad662962ac40c791beba65bd10794c9e2405690900",
+          "response": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "6b170000",
+          "hash": "5eed43dd09ec46c8c890e508b857e9ee0e59b9649c410819b470ffe0aa0e1900",
+          "response": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "4a1a0000",
+          "hash": "6e17479b3f592e2f38a67d9a3ad230e13691f96139e082aa784c62beb3301d00",
+          "response": {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "d7340000",
+          "hash": "536606465ce6dd512eeb42311061d1cd74d74b04deec2c8793769c7d45851e00",
+          "response": {
+            "id": 10,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "d2370000",
+          "hash": "77656f9169c01d754064703fe991482a2e88cee650a0e5a5e5bf2d99ba2f0e00",
+          "response": {
+            "id": 11,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "68400000",
+          "hash": "3c3e3de0aaf7795e58c8296f7c78b8de2b4f9911f8eb04e3de66698d67de2700",
+          "response": {
+            "id": 12,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "ce420000",
+          "hash": "0c5f985ac74d7594c06dfd4023ac29e7422f260477fda22c38265f6fbd971800",
+          "response": {
+            "id": 13,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "6b470000",
+          "hash": "7db4467b8e04b19a3ea88335498b2aa95c6540c97e8894d1cd5a8e17d5540100",
+          "response": {
+            "id": 14,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "464b0000",
+          "hash": "5e10632aaf49e27510f2e2ef30bde797075d7062e9be93e278ced496bd1e0500",
+          "response": {
+            "id": 15,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "484d0000",
+          "hash": "0dbd2b5e8ea636866845bbf17e37a3d9ffae0b6f6ba603e1a9c9379749912500",
+          "response": {
+            "id": 16,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "064f0000",
+          "hash": "e32229afbb5a886f972a02de71b474e62cee3308b53ff03107143a7d06a00000",
+          "response": {
+            "id": 17,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "ec030000",
+          "hash": "0b852689c7f757cd784c3273be3527ba7990a903858df55710c7e00a92912200",
+          "response": {
+            "id": 19,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "94120000",
+          "hash": "60bdc65a96a7a427b4b2a442fcffc707b7ca24045472e171e072f550a7f70e00",
+          "response": {
+            "id": 20,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "46190000",
+          "hash": "88ac6dc2a32b07f39f9222ce50723cb9bd3271d1233313768e61dea3393f3500",
+          "response": {
+            "id": 21,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "2b1f0000",
+          "hash": "80125445a8491ff91318bf2028cf107f958db2df23ad74a11b6208f9cd0c2500",
+          "response": {
+            "id": 22,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "581f0000",
+          "hash": "fc7071b34854f24ba141d9b59ceeea46112819100e8045f133a447cc9e280000",
+          "response": {
+            "id": 23,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "5",
+          "height": 14,
+          "nonce": "2f000000",
+          "hash": "8be764a1bb20e2ada5a676b4c480d4647051b9237cc7b4f0474c1027cea02800",
+          "response": {
+            "id": 24,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        }
+      ],
+      "attempts": [
+        {
+          "job_id": "2",
+          "height": 2,
+          "nonce": "53000000",
+          "hash": "5d71fd12f8c02eeebfa04851d3579dffd0c58ad9661c6c1567bee489742c2600",
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "7",
+          "height": 7,
+          "nonce": "70000000",
+          "hash": "47194fc06a0cd47dbb4cf79a67fb4ff9456eaa90e643b3a7e122742e95c02c00",
+          "response": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "8",
+          "height": 8,
+          "nonce": "e0040000",
+          "hash": "faed336d6518d177c0221799f999e4f5fa5545d350324b73b95eab1873aa1b00",
+          "response": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "8",
+          "height": 8,
+          "nonce": "3b0b0000",
+          "hash": "040fb30d57c2026abc4b301a62c5ea7e7fda9a5138e208e80412ce7e754b3500",
+          "response": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "af070000",
+          "hash": "75bb746f38ffab2a37869817c072a4676ada38ef68ef3ffd3953d4e487832400",
+          "response": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "12080000",
+          "hash": "1f8bd62d883aa0edf5ba79dcbab6aa8aded045b6b5f2a0f60e25bdbca0213c00",
+          "response": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "ba090000",
+          "hash": "2b1bc44ec2e69c19366eec453c8cc9739d78fd324285c0c200aec51545032600",
+          "response": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "140a0000",
+          "hash": "33a8eda6377919aae96b40f6afe972589c72da732086712f2ed0fad61e371300",
+          "response": {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "c40a0000",
+          "hash": "0e950430e5457ec7b2f10eda70303ed1d4907e08655fc6fba2d653d311b41300",
+          "response": {
+            "id": 10,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "9",
+          "height": 9,
+          "nonce": "7b100000",
+          "hash": "36212a5632d2dec58c5ae9f6bbd98084bd022552933f18dc2390f541fef93000",
+          "response": {
+            "id": 11,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "5d000000",
+          "hash": "31d81e62fc4db76b6e744745c6e4012c41eefb34eb545b0cb9f0c18183131300",
+          "response": {
+            "id": 12,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "f3040000",
+          "hash": "9e507d6da6ab4c5d5cd18dc23583f95c35ae4765268e403dec0b0f3759562800",
+          "response": {
+            "id": 13,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "f4060000",
+          "hash": "fa2b94f035bc986cc7a168966df6b7a8f6714fc2965b5a2ae96294492a100e00",
+          "response": {
+            "id": 14,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "0c0d0000",
+          "hash": "7430f910b34591c8b523777baaa8f13c112fda7ffb6c5ef5ffff77d69b8e2800",
+          "response": {
+            "id": 15,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "72140000",
+          "hash": "9577a6fc5b6649ef2787b0b64423dc4d2aa79f5a6ed3fc8528fd24be59972000",
+          "response": {
+            "id": 16,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "b3140000",
+          "hash": "a020068ecc50a8caeb45bcc3f142b8e87377e40c93e7d66885f379fc65981300",
+          "response": {
+            "id": 17,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "38180000",
+          "hash": "762a767401afdd1889638f7883d36102fef4c5a812f0c313089bef5da5752200",
+          "response": {
+            "id": 18,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "52210000",
+          "hash": "e89a69add97f1f66fe9891a24b649d9826ea3b8ef76948ccaf424ae5ca7c1100",
+          "response": {
+            "id": 19,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "9f240000",
+          "hash": "9b015264ee050f55ed92576286165c1f664ddc21c17105b235463bb33cef0800",
+          "response": {
+            "id": 20,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "c8300000",
+          "hash": "995bf61c7b594ececef69a01c3983caa9cc01d5405b3fdc5b0f76dd152250b00",
+          "response": {
+            "id": 21,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "cc350000",
+          "hash": "93e8192db15594e22bf4eb77c03cd7717f3d0cb4ba53a4fc93706cd929963300",
+          "response": {
+            "id": 22,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "0d360000",
+          "hash": "4aabbca183c4f0e656574f0d15e7bc5b1384e1d1e48700ec8fe40ab5d9b50c00",
+          "response": {
+            "id": 23,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "0d3e0000",
+          "hash": "3e57f83755608da3e71a67059655699b8ea26d76303bd4a627360e2b1cfa0b00",
+          "response": {
+            "id": 24,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "5f3f0000",
+          "hash": "109f1d824967687d114bbdb87bcb0e85aa368e1ba293b29b139b405c614f3700",
+          "response": {
+            "id": 25,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "46420000",
+          "hash": "2e20da308dc86f78e0acc7f43d3d9f2561727ffb1953877f11fef9b327f93600",
+          "response": {
+            "id": 26,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "41480000",
+          "hash": "a1d741c84e06d701019a541e5086ac2145242d1b5a1889ca284a368b23b31100",
+          "response": {
+            "id": 27,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "32560000",
+          "hash": "0ff8d9106f9505543384a40cd399f027d6b6f0175e405f49ffd389ef18772a00",
+          "response": {
+            "id": 28,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "32570000",
+          "hash": "98e4ba07ab6161b8e498e6767e53ec465eb059a7e3e9df2069452663c7950b00",
+          "response": {
+            "id": 29,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "a8570000",
+          "hash": "d5cdcfee89468e5e4f25f816bf8245410d1f743ef3a05b792a26fe62fc453900",
+          "response": {
+            "id": 30,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "d0580000",
+          "hash": "b2c1d6eb97341b39c10af6a8866f617391db44a438238ef00ada6aaa4da23700",
+          "response": {
+            "id": 31,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "c85a0000",
+          "hash": "c6ce87d001bca93da19314d72343eeca9345d8ecf4645829e18bcd6700e72d00",
+          "response": {
+            "id": 32,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "cd5f0000",
+          "hash": "14e0e2422600963ec6c9fa89b55c4ea7dc845a9f009ed5ac95a27f9062312f00",
+          "response": {
+            "id": 33,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "b7600000",
+          "hash": "2007afbb82de28676194cf185b9a72b4ec5d6301cb4d1e13c154cc8ca1c61500",
+          "response": {
+            "id": 34,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "d1630000",
+          "hash": "816dfbcb3d3bb45d291d3fd24d633014eb85b1b70ab32a0c0dfd1a57fad90b00",
+          "response": {
+            "id": 35,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "81650000",
+          "hash": "dd5b940e2aae05176c62feffb5c7511ee2958d4c9efa62da3f3fac11bc971700",
+          "response": {
+            "id": 36,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "41660000",
+          "hash": "60cc9de56453e56d8add418ccb8925316c37095f291525a6110553b448403d00",
+          "response": {
+            "id": 37,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "5f690000",
+          "hash": "760a6d8073461b81beaf0677c8cf63dc7b781a6214710cbd99c0160ae3b62200",
+          "response": {
+            "id": 38,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "8f6b0000",
+          "hash": "9224b05f280b01af9099d2af24c05ddbcd3efea66fa39f760ceebd47f32a1500",
+          "response": {
+            "id": 39,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "9f6d0000",
+          "hash": "60576c51ac02c360b49ae96bbce1bbeac6e4e0d9368bb19f3510398ed0e42800",
+          "response": {
+            "id": 40,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "516e0000",
+          "hash": "44cb0d384f4e7b4d4655803da8982c215f2735b1bd01c8ef645e278b70ef1a00",
+          "response": {
+            "id": 41,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "756e0000",
+          "hash": "ab470c963a7cb68db323f0dc879aae1a7d8a21ab909aa1748bc32dbb69871500",
+          "response": {
+            "id": 42,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "9b6f0000",
+          "hash": "d458986bfaf8a2feff12b643b206d143779f27c0e069c04f540d6d683d740b00",
+          "response": {
+            "id": 43,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "20700000",
+          "hash": "8cdab549167f33ee111608beecc8f6a8204369054f2090d62d9c23ee11390400",
+          "response": {
+            "id": 44,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "00740000",
+          "hash": "f816f2578afcc0c40b464684cb3960f597b8cbec10f22ffd32b1f7fb51b82f00",
+          "response": {
+            "id": 45,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "ce760000",
+          "hash": "2f72114e41e5558abdad451a4130fa63e39889f3d8168f84b3e155179aec1100",
+          "response": {
+            "id": 46,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "207a0000",
+          "hash": "1c336816d4542b124b0cdb055b317f7a20f879da5c6b000fd88af8db750b1500",
+          "response": {
+            "id": 47,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "127b0000",
+          "hash": "d3e30d6bd98abf1b8d5b0e7ea7ab1098f1d3e44952f4e3422b6b076804341300",
+          "response": {
+            "id": 48,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "067c0000",
+          "hash": "fafac5e4f0d44a56d7cccb3e593d06d2a4a3e46af746b11d60705fda9a871000",
+          "response": {
+            "id": 49,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "c",
+          "height": 10,
+          "nonce": "037f0000",
+          "hash": "fcf842892b2c855ef8ed848a9a96384df91c14e31d58c1e8b45f8dc2a3680700",
+          "response": {
+            "id": 50,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "c0010000",
+          "hash": "b70fe8ca05a26f7158e88646ee90e7605c12e661566da9331f7a0c3b54fa3400",
+          "response": {
+            "id": 51,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "8d030000",
+          "hash": "987f01e8eba640186c1af7f7c4b82b6d0ae9da904381ec71a2fd2f5528871100",
+          "response": {
+            "id": 52,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "ce0d0000",
+          "hash": "081e715e04695fb49dfeb12ea71647cf69a60f0fac70d1d6eac9d54e1aba2c00",
+          "response": {
+            "id": 53,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "5d160000",
+          "hash": "536d4c815c3d562394a4819839aa30c6bca07ee3aaefb22fa1e830412a7a3a00",
+          "response": {
+            "id": 54,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "13270000",
+          "hash": "4e8226949de77bc59d59a90f4624637c7375a9759698a26d8890775ecc162100",
+          "response": {
+            "id": 55,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "78270000",
+          "hash": "60eb3a43a43ac468db23297c6643c61b13ba6d16c9cb280aa3bedf64129a3900",
+          "response": {
+            "id": 56,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "78290000",
+          "hash": "dbe8149b4587b2095b460c2acb6c437b18fc8adff0d4206a4d51c01af5052d00",
+          "response": {
+            "id": 57,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "952e0000",
+          "hash": "a05093ff5849d4cf5fe1f18957755adbb245d172023d7e87b276605db0983900",
+          "response": {
+            "id": 58,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "74310000",
+          "hash": "0d753f8f7519bb126f44d53f7bd310a84310bcc475607ac97de773398fb13800",
+          "response": {
+            "id": 59,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "08330000",
+          "hash": "bdc7fa65a264a3eaa77c715bb2fafa2e8866814ffa82eb3cfa65d1fb88e60000",
+          "response": {
+            "id": 60,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "67350000",
+          "hash": "538abf8cd2b20b1d2727879b927bd656c1af42d7bc3e33e63d100a0afee11000",
+          "response": {
+            "id": 61,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "99380000",
+          "hash": "3396027679157e55db04b726cdb4b2deadcc63995d1085d0b848e5be1b762900",
+          "response": {
+            "id": 62,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "88410000",
+          "hash": "5b28b3640b955705b9f2c317beb4e38881996000b62abd7b210a615f76901f00",
+          "response": {
+            "id": 63,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "45420000",
+          "hash": "a6bd41d0a4f71e7093ff3941c25e2909710f1613e71d619f161986eeba633900",
+          "response": {
+            "id": 64,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "aa490000",
+          "hash": "b9716f75ef5b60d43bdcbf915a6f9051573787d973b35a50213d1bdbcdb01e00",
+          "response": {
+            "id": 65,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "bf4a0000",
+          "hash": "9fd2a1be7662bfa775b585dc342db24396476200b130dfaaf980380a28f93800",
+          "response": {
+            "id": 66,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "244c0000",
+          "hash": "96a2c9f308658f1f198cd6b4cb5fbeca31b629fa68c479e8fc56d7b3ef012d00",
+          "response": {
+            "id": 67,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "4c540000",
+          "hash": "beeeab8c35db97277818224706330836726504937ace0a3822b80c2a16e31f00",
+          "response": {
+            "id": 68,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "1b550000",
+          "hash": "283974db67f540444689a895a4e3b237577da5456203e80ac7097873a5363e00",
+          "response": {
+            "id": 69,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "5e5b0000",
+          "hash": "953d9517001cdea818793f0320db1a42da533106379b8f4dedcd67bda4a93b00",
+          "response": {
+            "id": 70,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "3d5f0000",
+          "hash": "504d7b239475392852ab6fd2b8bd366a34d15690fabe589a34399e258f840000",
+          "response": {
+            "id": 71,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "11",
+          "height": 12,
+          "nonce": "3d5f0000",
+          "hash": "504d7b239475392852ab6fd2b8bd366a34d15690fabe589a34399e258f840000",
+          "response": {
+            "id": 72,
+            "jsonrpc": "2.0",
+            "error": {
+              "message": "Submit failed"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "eb000000",
+          "hash": "b24804f028348e263c55b345b1ccd597b1317da2f942472709c1c560a5af1800",
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "e30b0000",
+          "hash": "c13f0451d602b600df84b0979d65f48dd48d8d8d70eceb13b38aa90020502e00",
+          "response": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "51120000",
+          "hash": "33207f0ec5dc1f3e3f3e13379c8faf98c7a7862b91371b2ed31abbb9482f2600",
+          "response": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "df130000",
+          "hash": "3857ed70a9c1d4469534d9bd396d8823c9be9cf048455e5e2c57ab9622581300",
+          "response": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "4b140000",
+          "hash": "2e49efc9869e079da435f7b6848b42969c8f8eccec6b8be649459129889e0800",
+          "response": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "93140000",
+          "hash": "0790fbf65e9e2198232350ad662962ac40c791beba65bd10794c9e2405690900",
+          "response": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "6b170000",
+          "hash": "5eed43dd09ec46c8c890e508b857e9ee0e59b9649c410819b470ffe0aa0e1900",
+          "response": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "4a1a0000",
+          "hash": "6e17479b3f592e2f38a67d9a3ad230e13691f96139e082aa784c62beb3301d00",
+          "response": {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "d7340000",
+          "hash": "536606465ce6dd512eeb42311061d1cd74d74b04deec2c8793769c7d45851e00",
+          "response": {
+            "id": 10,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "d2370000",
+          "hash": "77656f9169c01d754064703fe991482a2e88cee650a0e5a5e5bf2d99ba2f0e00",
+          "response": {
+            "id": 11,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "68400000",
+          "hash": "3c3e3de0aaf7795e58c8296f7c78b8de2b4f9911f8eb04e3de66698d67de2700",
+          "response": {
+            "id": 12,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "ce420000",
+          "hash": "0c5f985ac74d7594c06dfd4023ac29e7422f260477fda22c38265f6fbd971800",
+          "response": {
+            "id": 13,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "6b470000",
+          "hash": "7db4467b8e04b19a3ea88335498b2aa95c6540c97e8894d1cd5a8e17d5540100",
+          "response": {
+            "id": 14,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "464b0000",
+          "hash": "5e10632aaf49e27510f2e2ef30bde797075d7062e9be93e278ced496bd1e0500",
+          "response": {
+            "id": 15,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "484d0000",
+          "hash": "0dbd2b5e8ea636866845bbf17e37a3d9ffae0b6f6ba603e1a9c9379749912500",
+          "response": {
+            "id": 16,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "064f0000",
+          "hash": "e32229afbb5a886f972a02de71b474e62cee3308b53ff03107143a7d06a00000",
+          "response": {
+            "id": 17,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "1",
+          "height": 13,
+          "nonce": "064f0000",
+          "hash": "e32229afbb5a886f972a02de71b474e62cee3308b53ff03107143a7d06a00000",
+          "response": {
+            "id": 18,
+            "jsonrpc": "2.0",
+            "error": {
+              "message": "Submit failed"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "ec030000",
+          "hash": "0b852689c7f757cd784c3273be3527ba7990a903858df55710c7e00a92912200",
+          "response": {
+            "id": 19,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "94120000",
+          "hash": "60bdc65a96a7a427b4b2a442fcffc707b7ca24045472e171e072f550a7f70e00",
+          "response": {
+            "id": 20,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "46190000",
+          "hash": "88ac6dc2a32b07f39f9222ce50723cb9bd3271d1233313768e61dea3393f3500",
+          "response": {
+            "id": 21,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "2b1f0000",
+          "hash": "80125445a8491ff91318bf2028cf107f958db2df23ad74a11b6208f9cd0c2500",
+          "response": {
+            "id": 22,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "2",
+          "height": 13,
+          "nonce": "581f0000",
+          "hash": "fc7071b34854f24ba141d9b59ceeea46112819100e8045f133a447cc9e280000",
+          "response": {
+            "id": 23,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": true
+        },
+        {
+          "job_id": "5",
+          "height": 14,
+          "nonce": "2f000000",
+          "hash": "8be764a1bb20e2ada5a676b4c480d4647051b9237cc7b4f0474c1027cea02800",
+          "response": {
+            "id": 24,
+            "jsonrpc": "2.0",
+            "error": null,
+            "result": {
+              "status": "OK"
+            }
+          },
+          "meets_100000": false
+        },
+        {
+          "job_id": "5",
+          "height": 14,
+          "nonce": "efbeadde",
+          "hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "response": {
+            "id": 25,
+            "jsonrpc": "2.0",
+            "error": {
+              "message": "Invalid PoW"
+            }
+          },
+          "meets_100000": false
+        }
+      ],
+      "error": null,
+      "duplicate": {
+        "id": 18,
+        "jsonrpc": "2.0",
+        "error": {
+          "message": "Submit failed"
+        }
+      }
+    }
+  ],
+  "shared_coinbase_block": {
+    "blob": "1010d3b6c0d506cb9950e66adcc2f2889b94eae169915bf50cfe02588f6dd4142d41ae34ec05063d5f0000024801ff0c0280909be7fb82010387ca5cfe8c8ac6598faeafc9e4c3a24ece965f250890784cab762fd6de16858bcd80909be7fb820103e63a9bb2dc7a2341d4f220076a6c29ed3968fef11bba7b3aedb4ad899c723e34b74a018f4621a230892d47e8cc547dc1755e363f4b20d4d9f809b90f317a9be70f845d0204abcb161403210038acca01c519cbe25060eb9dae013102b8494cda9c050028c4cfe927a132449c0000",
+    "block_header": {
+      "block_size": 164,
+      "block_weight": 164,
+      "cumulative_difficulty": 260951,
+      "cumulative_difficulty_top64": 0,
+      "depth": 0,
+      "difficulty": 105316,
+      "difficulty_top64": 0,
+      "hash": "f0506aa3f4ac87c86ce6cceaea534df8c6be2cbb29e5ad43300c4b9e032009da",
+      "height": 12,
+      "long_term_weight": 176470,
+      "major_version": 16,
+      "miner_tx_hash": "5a919ed3459622db88bc64687998ce5ebdf25b3a973a5b84593475916c51fb86",
+      "minor_version": 16,
+      "nonce": 24381,
+      "num_txes": 0,
+      "orphan_status": false,
+      "pow_hash": "",
+      "prev_hash": "cb9950e66adcc2f2889b94eae169915bf50cfe02588f6dd4142d41ae34ec0506",
+      "reward": 9000000000000,
+      "timestamp": 1789926227,
+      "wide_cumulative_difficulty": "0x3fb57",
+      "wide_difficulty": "0x19b64"
+    },
+    "credits": 0,
+    "json": "{\n  \"major_version\": 16, \n  \"minor_version\": 16, \n  \"timestamp\": 1789926227, \n  \"prev_id\": \"cb9950e66adcc2f2889b94eae169915bf50cfe02588f6dd4142d41ae34ec0506\", \n  \"nonce\": 24381, \n  \"miner_tx\": {\n    \"version\": 2, \n    \"unlock_time\": 72, \n    \"vin\": [ {\n        \"gen\": {\n          \"height\": 12\n        }\n      }\n    ], \n    \"vout\": [ {\n        \"amount\": 4500000000000, \n        \"target\": {\n          \"tagged_key\": {\n            \"key\": \"87ca5cfe8c8ac6598faeafc9e4c3a24ece965f250890784cab762fd6de16858b\", \n            \"view_tag\": \"cd\"\n          }\n        }\n      }, {\n        \"amount\": 4500000000000, \n        \"target\": {\n          \"tagged_key\": {\n            \"key\": \"e63a9bb2dc7a2341d4f220076a6c29ed3968fef11bba7b3aedb4ad899c723e34\", \n            \"view_tag\": \"b7\"\n          }\n        }\n      }\n    ], \n    \"extra\": [ 1, 143, 70, 33, 162, 48, 137, 45, 71, 232, 204, 84, 125, 193, 117, 94, 54, 63, 75, 32, 212, 217, 248, 9, 185, 15, 49, 122, 155, 231, 15, 132, 93, 2, 4, 171, 203, 22, 20, 3, 33, 0, 56, 172, 202, 1, 197, 25, 203, 226, 80, 96, 235, 157, 174, 1, 49, 2, 184, 73, 76, 218, 156, 5, 0, 40, 196, 207, 233, 39, 161, 50, 68, 156\n    ], \n    \"rct_signatures\": {\n      \"type\": 0\n    }\n  }, \n  \"tx_hashes\": [ ]\n}",
+    "miner_tx_hash": "5a919ed3459622db88bc64687998ce5ebdf25b3a973a5b84593475916c51fb86",
+    "status": "OK",
+    "top_hash": "",
+    "untrusted": false
+  },
+  "reconnect": {
+    "old_next_height": 13,
+    "new_next_height": 14,
+    "accepted_after_reconnect": [
+      32,
+      22
+    ]
+  },
+  "daemon_tip": {
+    "block_size": 123,
+    "block_weight": 123,
+    "cumulative_difficulty": 428704,
+    "cumulative_difficulty_top64": 0,
+    "depth": 0,
+    "difficulty": 167753,
+    "difficulty_top64": 0,
+    "hash": "5e1c30ea4ae80cc2fa328c6ebc695dc58234f45e2923875b897630051a57cf2a",
+    "height": 13,
+    "long_term_weight": 176470,
+    "major_version": 16,
+    "miner_tx_hash": "49c960cbc8dfad09bb1477f4a4ba419bcb6249a14c05702961aebeef611401ca",
+    "minor_version": 16,
+    "nonce": 8024,
+    "num_txes": 0,
+    "orphan_status": false,
+    "pow_hash": "",
+    "prev_hash": "f0506aa3f4ac87c86ce6cceaea534df8c6be2cbb29e5ad43300c4b9e032009da",
+    "reward": 9000000000000,
+    "timestamp": 1789926334,
+    "wide_cumulative_difficulty": "0x68aa0",
+    "wide_difficulty": "0x28f49"
+  },
+  "wallets_before_maturity": [
+    {
+      "index": 0,
+      "balance": {
+        "balance": 85500000000000,
+        "blocks_to_unlock": 58,
+        "multisig_import_needed": false,
+        "per_subaddress": [
+          {
+            "account_index": 0,
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "address_index": 0,
+            "balance": 85500000000000,
+            "blocks_to_unlock": 58,
+            "label": "Primary account",
+            "num_unspent_outputs": 10,
+            "time_to_unlock": 0,
+            "unlocked_balance": 0
+          }
+        ],
+        "time_to_unlock": 0,
+        "unlocked_balance": 0
+      },
+      "transfers": {
+        "in": [
+          {
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "amount": 4500000000000,
+            "amounts": [
+              4500000000000
+            ],
+            "confirmations": 2,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 12,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 58,
+            "timestamp": 1789926227,
+            "txid": "5a919ed3459622db88bc64687998ce5ebdf25b3a973a5b84593475916c51fb86",
+            "type": "block",
+            "unlock_time": 72
+          },
+          {
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 3,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 11,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 57,
+            "timestamp": 1789926220,
+            "txid": "6f616a6d0805a980796abd3a511579c8e2b652e0184deb9610cbea2accfe7202",
+            "type": "block",
+            "unlock_time": 71
+          },
+          {
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 4,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 10,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 56,
+            "timestamp": 1789926140,
+            "txid": "2aaf95a700312fae12769895256a6a580ed6278ac8b66641390d7d6f9b4837cb",
+            "type": "block",
+            "unlock_time": 70
+          },
+          {
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 5,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 9,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 55,
+            "timestamp": 1789926128,
+            "txid": "5974b23d731f1077c3bfdf7f38f2067b46fd2f54b12b4dcbca5f192070b7d026",
+            "type": "block",
+            "unlock_time": 69
+          },
+          {
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 6,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 8,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 54,
+            "timestamp": 1789926121,
+            "txid": "9036c14e4a47ed5d17b6f719693d47fbf785dded246b24c7fae43c73ac52dbc8",
+            "type": "block",
+            "unlock_time": 68
+          },
+          {
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 8,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 6,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 52,
+            "timestamp": 1789926120,
+            "txid": "73dfd7373814ae94091468abcf9b2f25097181db3e7cefde65e9de660d92a8ad",
+            "type": "block",
+            "unlock_time": 66
+          },
+          {
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 9,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 5,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 51,
+            "timestamp": 1789926117,
+            "txid": "8f17210db30eda94b434b1c7009e2cd033b5bccb28a4555ff0d7a5d2c7b2537e",
+            "type": "block",
+            "unlock_time": 65
+          },
+          {
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 10,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 4,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 50,
+            "timestamp": 1789926116,
+            "txid": "54c477d5b92a368a17a576746f9bc398b7a7d9568cf46e94bf2ab3f25e59f679",
+            "type": "block",
+            "unlock_time": 64
+          },
+          {
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 11,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 3,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 49,
+            "timestamp": 1789926115,
+            "txid": "0d9e172f453a189941748c919a339eccbd395b4e343339668d91257f27e06b34",
+            "type": "block",
+            "unlock_time": 63
+          },
+          {
+            "address": "M7k1T7eEMaubTK5DNBEbTgik3PtvKLRV8EfddyiYeMgQToRF5k66x8E3YCAczSNkHDMJ3DJC2S5bQUFBiuAHAbxwE2wyZFp",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 13,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 1,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 47,
+            "timestamp": 1789926087,
+            "txid": "983b76e941835dc7024322db5e69abe1151f708542dbb2d5570968f694b62e83",
+            "type": "block",
+            "unlock_time": 61
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "balance": {
+        "balance": 31500000000000,
+        "blocks_to_unlock": 59,
+        "multisig_import_needed": false,
+        "per_subaddress": [
+          {
+            "account_index": 0,
+            "address": "M6YkRN5wiSGKqWFMpXpR513eWsS111AzrBPLo14LTcGiNuBtaUecsJTh36Ft9haV12fjqQY4iSWNdc5AH62ZUhLCSRkt8zu",
+            "address_index": 0,
+            "balance": 31500000000000,
+            "blocks_to_unlock": 59,
+            "label": "Primary account",
+            "num_unspent_outputs": 4,
+            "time_to_unlock": 0,
+            "unlocked_balance": 0
+          }
+        ],
+        "time_to_unlock": 0,
+        "unlocked_balance": 0
+      },
+      "transfers": {
+        "in": [
+          {
+            "address": "M6YkRN5wiSGKqWFMpXpR513eWsS111AzrBPLo14LTcGiNuBtaUecsJTh36Ft9haV12fjqQY4iSWNdc5AH62ZUhLCSRkt8zu",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 1,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 13,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 59,
+            "timestamp": 1789926334,
+            "txid": "49c960cbc8dfad09bb1477f4a4ba419bcb6249a14c05702961aebeef611401ca",
+            "type": "block",
+            "unlock_time": 73
+          },
+          {
+            "address": "M6YkRN5wiSGKqWFMpXpR513eWsS111AzrBPLo14LTcGiNuBtaUecsJTh36Ft9haV12fjqQY4iSWNdc5AH62ZUhLCSRkt8zu",
+            "amount": 4500000000000,
+            "amounts": [
+              4500000000000
+            ],
+            "confirmations": 2,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 12,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 58,
+            "timestamp": 1789926227,
+            "txid": "5a919ed3459622db88bc64687998ce5ebdf25b3a973a5b84593475916c51fb86",
+            "type": "block",
+            "unlock_time": 72
+          },
+          {
+            "address": "M6YkRN5wiSGKqWFMpXpR513eWsS111AzrBPLo14LTcGiNuBtaUecsJTh36Ft9haV12fjqQY4iSWNdc5AH62ZUhLCSRkt8zu",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 7,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 7,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 53,
+            "timestamp": 1789926121,
+            "txid": "87f923daa7935798ac4a1bcdd70613a2556ea5f37d5d9dd43d52053cb51e9910",
+            "type": "block",
+            "unlock_time": 67
+          },
+          {
+            "address": "M6YkRN5wiSGKqWFMpXpR513eWsS111AzrBPLo14LTcGiNuBtaUecsJTh36Ft9haV12fjqQY4iSWNdc5AH62ZUhLCSRkt8zu",
+            "amount": 9000000000000,
+            "amounts": [
+              9000000000000
+            ],
+            "confirmations": 12,
+            "double_spend_seen": false,
+            "fee": 0,
+            "height": 2,
+            "locked": true,
+            "note": "",
+            "payment_id": "0000000000000000",
+            "subaddr_index": {
+              "major": 0,
+              "minor": 0
+            },
+            "subaddr_indices": [
+              {
+                "major": 0,
+                "minor": 0
+              }
+            ],
+            "suggested_confirmations_threshold": 48,
+            "timestamp": 1789926115,
+            "txid": "b92e6e1e663e38c8403f78b7c3d551682704f4a20b2c9c16ef24e90c755674b0",
+            "type": "block",
+            "unlock_time": 62
+          }
+        ]
+      }
+    }
+  ],
+  "shared_payout": {
+    "txid": "5a919ed3459622db88bc64687998ce5ebdf25b3a973a5b84593475916c51fb86",
+    "amounts_atomic": [
+      4500000000000,
+      4500000000000
+    ]
+  },
+  "confirmation_clock": "first timestamp wall clock +6000s, then +1s/block; native DAA and PoW unchanged",
+  "failure_type": "AssertionError",
+  "cleanup_errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "mode": "regtest",
+  "scenarios": [
+    {
+      "mode": "regtest",
+      "reorg_depth": 6,
+      "attacker_blocks": 7,
+      "root_height": 65,
+      "final_height": 72,
+      "shorter_retained": true,
+      "equal_work_retained": true,
+      "heavier_reorged": true,
+      "orphaned": 6
+    },
+    {
+      "mode": "regtest",
+      "reorg_depth": 12,
+      "attacker_blocks": 13,
+      "root_height": 72,
+      "final_height": 85,
+      "shorter_retained": true,
+      "equal_work_retained": true,
+      "heavier_reorged": true,
+      "orphaned": 12
+    }
+  ],
+  "max_reorg_depth": 12,
+  "restart_preserved": true,
+  "reward_atomic": 9000000000000,
+  "scope": "two isolated daemons; explicit RPC block delivery; empty blocks; regtest fixed-difficulty 1; heavier branch == longer branch at floor-1 work; no P2P, no transactions, no FCMP"
+}

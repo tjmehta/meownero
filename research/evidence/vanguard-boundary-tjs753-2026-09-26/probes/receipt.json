@@ -1,0 +1,85 @@
+{
+  "preflight": {
+    "available_memory_bytes": 23483817984,
+    "free_disk_bytes": 69123153920
+  },
+  "candidate": "5c2a031ba075028b30899366676e853173208fcd",
+  "candidate_source_sha256": {
+    "vanguard/boundary/CMakeLists.txt": "003c049cb9eec1395d3d0c78eb50bf2dd915755d5614d0a08f000355076fb12c",
+    "vanguard/boundary/boundary_tests.cpp": "8cccf3fa4cdbd5c0dc223b7f81761b65a61e16928f284fad1065acbd66096223",
+    "vanguard/boundary/verify.cpp": "d2c163687bcc639b2e7794b081b79c97af837e2e9f820d5c6fd55a6e15ea1904",
+    "vanguard/boundary/verify.h": "6d64fe30a18061c3e772a443a1bfa3a1085b48293e685f3ccf6c9beddcc2a5d1"
+  },
+  "probe_sha256": "a5111a2b9dba2fdc401e0291e29aca92bd64409fd432b7f3b54fbba2aa0b54a4",
+  "commands": [
+    [
+      "docker",
+      "run",
+      "--rm",
+      "--pull=never",
+      "--network=none",
+      "--cpus=2",
+      "--memory=4g",
+      "--memory-swap=4g",
+      "--pids-limit=256",
+      "--ulimit",
+      "core=0",
+      "-u",
+      "1000:1000",
+      "-v",
+      "<repo>/build/vanguard-src/monero-fcmp:/src:ro",
+      "-v",
+      "<agent-scratch>",
+      "-v",
+      "<repo>/research/evidence/vanguard-boundary-tjs753-2026-09-26/probes:/out",
+      "-e",
+      "HOME=/tmp",
+      "-w",
+      "/src/build/vanguard/tests/vanguard_boundary",
+      "sha256:10a15debf7142412a29cb4cd77fd1bdfa6081b24b94a867b3c19e62ec7061c3e",
+      "bash",
+      "-euc",
+      "/usr/bin/c++ -DAUTO_INITIALIZE_EASYLOGGINGPP -DBOOST_ASIO_ENABLE_SEQUENTIAL_STRAND_ALLOCATION -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_CHRONO_DYN_LINK -DBOOST_CHRONO_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_NO_AUTO_PTR -DBOOST_NO_CXX17_HDR_VARIANT -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SERIALIZATION_DYN_LINK -DBOOST_SERIALIZATION_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -DBOOST_UUID_DISABLE_ALIGNMENT -DHAVE_EXPLICIT_BZERO -DHAVE_HIDAPI -DHAVE_READLINE -DHAVE_STRPTIME -DPER_BLOCK_CHECKPOINT -I/src/external/rapidjson/include -I/src/external/easylogging++ -I/src/src -I/src/contrib/epee/include -I/src/external -I/src/external/supercop/include -I/src/external/mx25519/include -I/src/build/vanguard/generated_include -I/src/external/db_drivers/liblmdb -I/usr/include/hidapi -I/src/contrib/epee/src/../include -isystem /src/external/gtest/googletest/include -pthread -maes -fno-strict-aliasing -D_GNU_SOURCE -Wall -Wextra -Wpointer-arith -Wundef -Wvla -Wwrite-strings -Wno-error=extra -Wno-error=deprecated-declarations -Wno-unused-parameter -Wno-error=unused-variable -Wno-error=undef -Wno-error=uninitialized -Wlogical-op -Wno-error=maybe-uninitialized -Wno-error=cpp -Wno-reorder -Wno-missing-field-initializers -Wredundant-decls -Wduplicated-branches -Wduplicated-cond -Woverloaded-virtual -fPIC -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wformat -Wformat -Wformat-security -Wbidi-chars=any -fstack-protector -fstack-protector-strong -fcf-protection=full -fstack-clash-protection -Werror=switch -Werror=return-type -Wformat -Werror=format-security -fno-strict-aliasing -ftemplate-depth=900 -DNDEBUG -O3 -ffast-math -fno-semantic-interposition -std=c++17 -c /out/reviewer-probes.cpp -o /out/probes.o\n/usr/bin/c++ -DAUTO_INITIALIZE_EASYLOGGINGPP -DBOOST_ASIO_ENABLE_SEQUENTIAL_STRAND_ALLOCATION -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_CHRONO_DYN_LINK -DBOOST_CHRONO_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_NO_AUTO_PTR -DBOOST_NO_CXX17_HDR_VARIANT -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_SERIALIZATION_DYN_LINK -DBOOST_SERIALIZATION_NO_LIB -DBOOST_THREAD_DYN_LINK -DBOOST_THREAD_NO_LIB -DBOOST_UUID_DISABLE_ALIGNMENT -DHAVE_EXPLICIT_BZERO -DHAVE_HIDAPI -DHAVE_READLINE -DHAVE_STRPTIME -DPER_BLOCK_CHECKPOINT -I/src/external/rapidjson/include -I/src/external/easylogging++ -I/src/src -I/src/contrib/epee/include -I/src/external -I/src/external/supercop/include -I/src/external/mx25519/include -I/src/build/vanguard/generated_include -I/src/external/db_drivers/liblmdb -I/usr/include/hidapi -I/src/contrib/epee/src/../include -isystem /src/external/gtest/googletest/include -pthread -maes -fno-strict-aliasing -D_GNU_SOURCE -Wall -Wextra -Wpointer-arith -Wundef -Wvla -Wwrite-strings -Wno-error=extra -Wno-error=deprecated-declarations -Wno-unused-parameter -Wno-error=unused-variable -Wno-error=undef -Wno-error=uninitialized -Wlogical-op -Wno-error=maybe-uninitialized -Wno-error=cpp -Wno-reorder -Wno-missing-field-initializers -Wredundant-decls -Wduplicated-branches -Wduplicated-cond -Woverloaded-virtual -fPIC -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wformat -Wformat -Wformat-security -Wbidi-chars=any -fstack-protector -fstack-protector-strong -fcf-protection=full -fstack-clash-protection -Werror=switch -Werror=return-type -Wformat -Werror=format-security -fno-strict-aliasing -ftemplate-depth=900 -DNDEBUG -O3 -ffast-math -fno-semantic-interposition -std=c++17 -c /candidate/vanguard/boundary/verify.cpp -o /out/verify.o\n/usr/bin/c++ -pthread -maes -fno-strict-aliasing -D_GNU_SOURCE -Wall -Wextra -Wpointer-arith -Wundef -Wvla -Wwrite-strings -Wno-error=extra -Wno-error=deprecated-declarations -Wno-unused-parameter -Wno-error=unused-variable -Wno-error=undef -Wno-error=uninitialized -Wlogical-op -Wno-error=maybe-uninitialized -Wno-error=cpp -Wno-reorder -Wno-missing-field-initializers -Wredundant-decls -Wduplicated-branches -Wduplicated-cond -Woverloaded-virtual -fPIC -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wformat -Wformat -Wformat-security -Wbidi-chars=any -fstack-protector -fstack-protector-strong -fcf-protection=full -fstack-clash-protection -Werror=switch -Werror=return-type -Wformat -Werror=format-security -fno-strict-aliasing -ftemplate-depth=900 -DNDEBUG -O3 -ffast-math -fno-semantic-interposition -pie -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack /out/probes.o /out/verify.o -o /out/reviewer-probes ../../src/fcmp_pp/libfcmp_pp.a ../../src/cryptonote_basic/libcryptonote_basic.a ../../src/ringct/libringct.a ../../src/crypto/libcncrypto.a ../../src/common/libcommon.a ../../contrib/epee/src/libepee.a /usr/lib/x86_64-linux-gnu/librt.a /usr/lib/x86_64-linux-gnu/libz.so -ldl ../../src/checkpoints/libcheckpoints.a /usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.83.0 ../../src/device/libdevice.a ../../src/cryptonote_basic/libcryptonote_format_utils_basic.a ../../src/ringct/libringct_basic.a ../../src/fcmp_pp/libfcmp_pp.a /usr/lib/x86_64-linux-gnu/libboost_serialization.so.1.83.0 ../../src/fcmp_pp/fcmp_pp_rust/libfcmp_pp_rust.a ../../src/common/libcommon.a /usr/lib/x86_64-linux-gnu/libunbound.so /usr/lib/x86_64-linux-gnu/libhidapi-libusb.so ../../src/crypto/wallet/libwallet-crypto.a ../../src/crypto/libcncrypto.a ../../contrib/epee/src/libepee.a /usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.83.0 /usr/lib/x86_64-linux-gnu/libboost_thread.so.1.83.0 /usr/lib/x86_64-linux-gnu/libboost_atomic.so.1.83.0 /usr/lib/x86_64-linux-gnu/libboost_chrono.so.1.83.0 ../../external/easylogging++/libeasylogging.a ../../external/randomx/librandomx.a /usr/lib/x86_64-linux-gnu/libsodium.so ../../src/libversion.a /usr/lib/x86_64-linux-gnu/libssl.so /usr/lib/x86_64-linux-gnu/libcrypto.so /usr/lib/x86_64-linux-gnu/librt.a /usr/lib/x86_64-linux-gnu/libz.so -ldl\ncat /sys/fs/cgroup/memory.peak > /out/build.memory\ncat /sys/fs/cgroup/memory.events > /out/build.memory-events\n"
+    ],
+    [
+      "docker",
+      "run",
+      "--rm",
+      "--pull=never",
+      "--network=none",
+      "--cpus=2",
+      "--memory=512m",
+      "--memory-swap=512m",
+      "--pids-limit=256",
+      "--ulimit",
+      "core=0",
+      "-u",
+      "1000:1000",
+      "-v",
+      "<repo>/build/vanguard-src/monero-fcmp:/src:ro",
+      "-v",
+      "<agent-scratch>",
+      "-v",
+      "<repo>/research/evidence/vanguard-boundary-tjs753-2026-09-26/probes:/out",
+      "-e",
+      "HOME=/tmp",
+      "-w",
+      "/src/build/vanguard/tests/vanguard_boundary",
+      "sha256:10a15debf7142412a29cb4cd77fd1bdfa6081b24b94a867b3c19e62ec7061c3e",
+      "bash",
+      "-euc",
+      "/out/reviewer-probes /src/tests/data > /out/results.tsv 2> /out/results.stderr\ncat /sys/fs/cgroup/memory.peak > /out/run.memory\ncat /sys/fs/cgroup/memory.events > /out/run.memory-events\n"
+    ]
+  ],
+  "metrics": {
+    "build": {
+      "wall_seconds": 4.923013880033977,
+      "exit": 0
+    },
+    "run": {
+      "wall_seconds": 63.448048519087024,
+      "exit": 0
+    }
+  },
+  "binary_sha256": "d368e59cb11fe308a98c57eed30daa06a0f39615342d49c17eb2c2b8d4c959bd"
+}

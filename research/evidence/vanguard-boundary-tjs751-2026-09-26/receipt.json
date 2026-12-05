@@ -1,0 +1,67 @@
+{
+  "base_commit": "9f6fc2e411dae910bc7c203ad89353bc8c2387cc",
+  "source_sha256": {
+    "vanguard/boundary/CMakeLists.txt": "003c049cb9eec1395d3d0c78eb50bf2dd915755d5614d0a08f000355076fb12c",
+    "vanguard/boundary/boundary_tests.cpp": "db35bd7f8860892025606c83a7980a1e43e8849bc2d20e3b9a4d7a780d606ffb",
+    "vanguard/boundary/verify.cpp": "4fb71931624d1048cb9099419bae32fb27c9a5186e55229c348e046f2de70922",
+    "vanguard/boundary/verify.h": "0441fa02b4dcf97bc5e443044e6dbe1ba4c1fbb0aaa90337b6b6a3175b6b6037",
+    "vanguard/run-boundary.py": "44d97a884852eb59ffadd8b19fb1fa0ec10018d96dcaea5e4127078de966b181",
+    "vanguard/verify-boundary.py": "3b539ea4431763c17193871d923d2295bae5ec2237735bd72b89e0eed599488c"
+  },
+  "fixture_sha256": {
+    "fcmp_pp_verify_inputs_128in.bin": "649fc27f5e5b3fdeab6e73e5a403dcde578f81a6da26b194cfeb501015782fae",
+    "fcmp_pp_verify_inputs_1in.bin": "9b900cda8dc4184c9308f455501b1535ad22efad4b69d3f0a80466e15b1e0943",
+    "fcmp_pp_verify_inputs_2in.bin": "0340f519d9a00bd2f324cda7f13190ad981763aa6f36905dc5553584a5568e2b",
+    "fcmp_pp_verify_inputs_4in.bin": "717fc9c9df4364552496cf26bb50fc6db034b970f6a66fddb3a18c7ef8ce8d55",
+    "fcmp_pp_verify_inputs_8in.bin": "b5918994c646b045ea5f8259cd460844b1f36e746b4180b886d3b0df9d74816c"
+  },
+  "upstream": "e151643c5269c83bf24a83b2548e2493876026b2",
+  "monero_oxide": "31c26d96eaadbba910ffe3613ad8b4cf9c598a93",
+  "image": "sha256:10a15debf7142412a29cb4cd77fd1bdfa6081b24b94a867b3c19e62ec7061c3e",
+  "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+  "commands": [
+    [
+      "docker",
+      "run",
+      "--rm",
+      "--pull=never",
+      "--network=none",
+      "--cpus=2",
+      "--memory=4g",
+      "--memory-swap=4g",
+      "--pids-limit=256",
+      "--ulimit",
+      "core=0",
+      "-u",
+      "1000:1000",
+      "-v",
+      "<repo>/build/vanguard-src/monero-fcmp:/src",
+      "-v",
+      "<repo>/build/vanguard-src/cargo-home:/cargo-home",
+      "-v",
+      "~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu:/opt/rust:ro",
+      "-v",
+      "<repo>/research/evidence/vanguard-boundary-tjs751-2026-09-26:/out",
+      "-e",
+      "CARGO_HOME=/cargo-home",
+      "-e",
+      "CARGO_NET_OFFLINE=true",
+      "-e",
+      "HOME=/tmp",
+      "-e",
+      "PATH=/opt/rust/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "-w",
+      "/src",
+      "sha256:10a15debf7142412a29cb4cd77fd1bdfa6081b24b94a867b3c19e62ec7061c3e",
+      "bash",
+      "-euc",
+      "\nmkdir -p build/vanguard\ncd build/vanguard\ncmake -D CMAKE_BUILD_TYPE=Release -D ARCH=default -D BUILD_TESTS=ON -D USE_DEVICE_TREZOR=OFF -D MANUAL_SUBMODULES=ON ../.. > /out/cmake.log 2>&1\n/usr/bin/time -v -o /out/build.time make -j1 vanguard_boundary_tests > /out/make.log 2>&1\ncat /sys/fs/cgroup/memory.peak > /out/build.memory\ncat /sys/fs/cgroup/memory.events > /out/build.memory-events\ng++ --version > /out/gxx.txt\ncmake --version > /out/cmake.txt\nrustc -vV > /out/rustc.txt\ncargo -V > /out/cargo.txt\n"
+    ]
+  ],
+  "metrics": {
+    "build": {
+      "wall_seconds": 3.525934417033568,
+      "exit": 127
+    }
+  }
+}

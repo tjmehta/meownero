@@ -1,0 +1,115 @@
+{"case": "two_node_p2p_up", "result": "PASS", "node0_conns": 1, "node1_conns": 1, "genesis_hash": "20ce111b9a74c7ce79fbaafd053afb71b2f2335e208fa7e993fb46c8c91964d8", "scope": "regtest fixed-difficulty-1; exclusive-node P2P; no RPC block injection"}
+{"case": "fund_and_block_propagation", "result": "PASS", "fund_blocks": 100, "node0_tip_height": 100, "node1_tip_height": 100, "tip_hash": "1720a50522f82f5c5e9980f63872f1796fd0e258380e3e3a1a7796e9b7c5d8e4", "tips_match": true, "miner_balance_atomic": 900000000000000, "reward_atomic": 9000000000000}
+{"case": "payment_relayed_p2p", "result": "PASS", "txid": "ace51ab741710ae7dc081f48511f46d1b64ec44f783982ef838a2932a5891463", "amount_atomic": 5000000000000, "fee_atomic": 649800000, "reached_node1_pool": true, "tx_version": 2, "rct_type": 6, "ring_size": 16}
+{"case": "payment_confirmed_cross_node", "result": "PASS", "txid": "ace51ab741710ae7dc081f48511f46d1b64ec44f783982ef838a2932a5891463", "receiver_node": 1, "receiver_balance_atomic": 5000000000000, "sender_balance_after_atomic": 894999350200000, "tip_hash": "dce068591db99426cd8e7bc7ca8a2afe0504316a7b36802edd580871f2f8c3d7", "tips_match": true}
+{"case": "seed_recovery_cross_node", "result": "PASS", "restore_node": 1, "restored_balance_atomic": 5000000000000, "incoming_rows": 1, "address_matches": true, "note": "asserts balance and incoming (txid,amount) rows; not a wallet-file byte comparison"}
+{"case": "restored_spend_observed_cross_node", "result": "PASS", "txid": "985506daf8fbd8b2d64229e8d46e312f5703b9ec469c042192eb2b3db09eeecc", "amount_atomic": 2000000000000, "fee_atomic": 452100000, "spender_node": 1, "observer_node": 0, "spender_balance_after_atomic": 2999547900000, "observer_received_atomic": 2000000000000, "tip_hash": "237105b8f0b834fbb3903a7e62f64310b74b0854f246b64a2b9573167affd857", "tips_match": true}
+{"case": "cross_node_convergence", "result": "PASS", "rpc_height": 125, "top_block_index": 124, "emission_atomic": 1116000000000000, "emission_formula": "(rpc_height - 1) * reward; genesis coinbase = 0", "cumulative_difficulty": 125, "cumulative_difficulty_formula": "== rpc_height at fixed difficulty 1", "fee_total_atomic": 1101900000, "both_nodes_identical": true}
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "two_node_p2p_up",
+      "result": "PASS",
+      "node0_conns": 1,
+      "node1_conns": 1,
+      "genesis_hash": "20ce111b9a74c7ce79fbaafd053afb71b2f2335e208fa7e993fb46c8c91964d8",
+      "scope": "regtest fixed-difficulty-1; exclusive-node P2P; no RPC block injection"
+    },
+    {
+      "case": "fund_and_block_propagation",
+      "result": "PASS",
+      "fund_blocks": 100,
+      "node0_tip_height": 100,
+      "node1_tip_height": 100,
+      "tip_hash": "1720a50522f82f5c5e9980f63872f1796fd0e258380e3e3a1a7796e9b7c5d8e4",
+      "tips_match": true,
+      "miner_balance_atomic": 900000000000000,
+      "reward_atomic": 9000000000000
+    },
+    {
+      "case": "payment_relayed_p2p",
+      "result": "PASS",
+      "txid": "ace51ab741710ae7dc081f48511f46d1b64ec44f783982ef838a2932a5891463",
+      "amount_atomic": 5000000000000,
+      "fee_atomic": 649800000,
+      "reached_node1_pool": true,
+      "tx_version": 2,
+      "rct_type": 6,
+      "ring_size": 16
+    },
+    {
+      "case": "payment_confirmed_cross_node",
+      "result": "PASS",
+      "txid": "ace51ab741710ae7dc081f48511f46d1b64ec44f783982ef838a2932a5891463",
+      "receiver_node": 1,
+      "receiver_balance_atomic": 5000000000000,
+      "sender_balance_after_atomic": 894999350200000,
+      "tip_hash": "dce068591db99426cd8e7bc7ca8a2afe0504316a7b36802edd580871f2f8c3d7",
+      "tips_match": true
+    },
+    {
+      "case": "seed_recovery_cross_node",
+      "result": "PASS",
+      "restore_node": 1,
+      "restored_balance_atomic": 5000000000000,
+      "incoming_rows": 1,
+      "address_matches": true,
+      "note": "asserts balance and incoming (txid,amount) rows; not a wallet-file byte comparison"
+    },
+    {
+      "case": "restored_spend_observed_cross_node",
+      "result": "PASS",
+      "txid": "985506daf8fbd8b2d64229e8d46e312f5703b9ec469c042192eb2b3db09eeecc",
+      "amount_atomic": 2000000000000,
+      "fee_atomic": 452100000,
+      "spender_node": 1,
+      "observer_node": 0,
+      "spender_balance_after_atomic": 2999547900000,
+      "observer_received_atomic": 2000000000000,
+      "tip_hash": "237105b8f0b834fbb3903a7e62f64310b74b0854f246b64a2b9573167affd857",
+      "tips_match": true
+    },
+    {
+      "case": "cross_node_convergence",
+      "result": "PASS",
+      "rpc_height": 125,
+      "top_block_index": 124,
+      "emission_atomic": 1116000000000000,
+      "emission_formula": "(rpc_height - 1) * reward; genesis coinbase = 0",
+      "cumulative_difficulty": 125,
+      "cumulative_difficulty_formula": "== rpc_height at fixed difficulty 1",
+      "fee_total_atomic": 1101900000,
+      "both_nodes_identical": true
+    }
+  ],
+  "reward_atomic": 9000000000000,
+  "rpc_height": 125,
+  "top_block_index": 124,
+  "emission_atomic": 1116000000000000,
+  "fee_total_atomic": 1101900000,
+  "txids": {
+    "payment_a_to_b": "ace51ab741710ae7dc081f48511f46d1b64ec44f783982ef838a2932a5891463",
+    "restored_spend_b_to_a": "985506daf8fbd8b2d64229e8d46e312f5703b9ec469c042192eb2b3db09eeecc"
+  },
+  "per_node": {
+    "0": {
+      "rpc_height": 125,
+      "top_block_index": 124,
+      "emission_atomic": 1116000000000000,
+      "fee_atomic": 1101900000,
+      "cumulative_difficulty": 125,
+      "top_block_hash": "237105b8f0b834fbb3903a7e62f64310b74b0854f246b64a2b9573167affd857"
+    },
+    "1": {
+      "rpc_height": 125,
+      "top_block_index": 124,
+      "emission_atomic": 1116000000000000,
+      "fee_atomic": 1101900000,
+      "cumulative_difficulty": 125,
+      "top_block_hash": "237105b8f0b834fbb3903a7e62f64310b74b0854f246b64a2b9573167affd857"
+    }
+  },
+  "scope": "two actual monerod peers over TCP P2P (regtest, fixed difficulty 1, exclusive-node, no RPC block/tx injection between nodes); RingCT CLSAG/bulletproof+; disposable keys; container --network none. Cross-node private payment relayed+confirmed, receiver seed-restored on the far node, restored-wallet spend observed on the origin node.",
+  "not_tested": "anonymity/unlinkability, FCMP, variable-difficulty DAA, matched-capacity load, Tor/i2p transport, untrusted-node behaviour, multi-destination/subaddress/sweep, interactive CLI restore, repetition beyond a single run"
+}

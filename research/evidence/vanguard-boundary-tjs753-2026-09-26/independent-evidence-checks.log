@@ -1,0 +1,15 @@
+COMMAND ["python3", "-B", "<agent-scratch>", "<repo>/research/evidence/vanguard-boundary-tjs753-2026-09-26/reproduction"]
+PASS_VANGUARD_BOUNDARY cases=240 raw_aborts=4 hardened_aborts=0
+EXIT 0
+COMMAND ["python3", "-B", "<agent-scratch>", "<repo>/research/evidence/vanguard-boundary-tjs753-2026-09-26/reproduction"]
+REFUSED guarded abort
+REFUSED relabelled acceptance
+REFUSED missing positive control
+REFUSED hidden raw abort
+REFUSED changed source
+REFUSED changed fixture
+REFUSED nonfinite wall time
+REFUSED network enabled
+REFUSED duplicate receipt key
+PASS_VANGUARD_BOUNDARY_REFUSALS cases=9
+EXIT 0

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline native-DAA daemon experiment; no P2Pool node or custody/payout claim."""
+import argparse
 import ctypes
 import ctypes.util
 import hashlib
@@ -11,7 +12,12 @@ import urllib.request
 
 WORK = Path('/work')
 ADDRESS = 'M9Lds8CcBgCJbqSiUvYfS3BfhEdxZmv8pDt25oW1LzxrZv9Uq6ARagiFViMGUE3gJk5VPWingCXVf1p2tyAy6SUeSLMMvfc'
-REWARD = 900000000000
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--expected-reward', type=int, default=900000000000,
+                    help='Expected daemon subsidy in atomic units; does not change consensus')
+args = parser.parse_args()
+REWARD = args.expected_reward
+assert REWARD in (900000000000, 9000000000000, 12000000000000)
 
 
 def rpc(method, params=None):
@@ -114,6 +120,7 @@ try:
     assert value('get_version')['version'] >= (3 << 16 | 10)
     genesis = value('get_block_header_by_height', {'height': 0})['block_header']
     assert genesis['reward'] == 0
+    assert genesis['hash'] == '20ce111b9a74c7ce79fbaafd053afb71b2f2335e208fa7e993fb46c8c91964d8'
     miner = value('get_miner_data')
     assert miner['major_version'] == 16 and miner['height'] == 1
     assert miner['already_generated_coins'] == 0
@@ -179,8 +186,11 @@ finally:
     if daemon:
         daemon.terminate()
         try:
-            assert daemon.wait(timeout=20) == 0
+            code = daemon.wait(timeout=20)
+            (WORK / 'daemon.exit').write_text(str(code) + '\n')
+            assert code == 0
         except subprocess.TimeoutExpired:
             daemon.kill()
-            daemon.wait()
+            code = daemon.wait()
+            (WORK / 'daemon.exit').write_text(str(code) + '\n')
             raise

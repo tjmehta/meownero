@@ -1,0 +1,101 @@
+{
+  "source_sha256": "acc8c8619d78effce22deeeb6248266c1b01f7988162bd5f711e6ab18afe2852",
+  "commands": [
+    [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "tjs758-probe-3877386-build",
+      "--pull=never",
+      "--network=none",
+      "--cpus=2",
+      "--memory=4g",
+      "--memory-swap=4g",
+      "--pids-limit=256",
+      "--ulimit",
+      "core=0",
+      "-u",
+      "1000:1000",
+      "-v",
+      "<repo>/build/vanguard-src/monero-fcmp:/src:ro",
+      "-v",
+      "<repo>/research/evidence/vanguard-transaction-tjs758-2026-09-26/adversarial:/qa",
+      "-w",
+      "/qa",
+      "sha256:10a15debf7142412a29cb4cd77fd1bdfa6081b24b94a867b3c19e62ec7061c3e",
+      "bash",
+      "-euc",
+      "trap 'cat /sys/fs/cgroup/memory.peak > /qa/build.memory; cat /sys/fs/cgroup/memory.events > /qa/build.memory-events' EXIT\nbash /qa/build.sh"
+    ],
+    [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "tjs758-probe-3877386-run1",
+      "--pull=never",
+      "--network=none",
+      "--cpus=2",
+      "--memory=4g",
+      "--memory-swap=4g",
+      "--pids-limit=256",
+      "--ulimit",
+      "core=0",
+      "-u",
+      "1000:1000",
+      "-v",
+      "<repo>/build/vanguard-src/monero-fcmp:/src:ro",
+      "-v",
+      "<repo>/research/evidence/vanguard-transaction-tjs758-2026-09-26/adversarial:/qa",
+      "-w",
+      "/qa",
+      "sha256:10a15debf7142412a29cb4cd77fd1bdfa6081b24b94a867b3c19e62ec7061c3e",
+      "bash",
+      "-euc",
+      "trap 'cat /sys/fs/cgroup/memory.peak > /qa/run1.memory; cat /sys/fs/cgroup/memory.events > /qa/run1.memory-events' EXIT\nmkdir /qa/run1; cd /qa/run1; /qa/probe /tmp/qa-chain"
+    ],
+    [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "tjs758-probe-3877386-run2",
+      "--pull=never",
+      "--network=none",
+      "--cpus=2",
+      "--memory=4g",
+      "--memory-swap=4g",
+      "--pids-limit=256",
+      "--ulimit",
+      "core=0",
+      "-u",
+      "1000:1000",
+      "-v",
+      "<repo>/build/vanguard-src/monero-fcmp:/src:ro",
+      "-v",
+      "<repo>/research/evidence/vanguard-transaction-tjs758-2026-09-26/adversarial:/qa",
+      "-w",
+      "/qa",
+      "sha256:10a15debf7142412a29cb4cd77fd1bdfa6081b24b94a867b3c19e62ec7061c3e",
+      "bash",
+      "-euc",
+      "trap 'cat /sys/fs/cgroup/memory.peak > /qa/run2.memory; cat /sys/fs/cgroup/memory.events > /qa/run2.memory-events' EXIT\nmkdir /qa/run2; cd /qa/run2; /qa/probe /tmp/qa-chain"
+    ]
+  ],
+  "metrics": {
+    "build": {
+      "exit": 0,
+      "wall_seconds": 15.562200526008382
+    },
+    "run1": {
+      "exit": 0,
+      "wall_seconds": 11.737286465009674
+    },
+    "run2": {
+      "exit": 0,
+      "wall_seconds": 13.045362524921075
+    }
+  },
+  "binary_sha256": "eef1e58d8309a681af5770a647185d85f8f424fdca3a78039ff021f57e63d439"
+}

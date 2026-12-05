@@ -1,0 +1,55 @@
+Blocked on TJ: none.
+
+Verdict: **accepted** for the Vanguard V2 boundary slice at exact commit `5c2a031ba075028b30899366676e853173208fcd`, whose implementation commit is `62d25db12224540eedf4852476c737e123c5f559`. Required findings: none. All five assigned acceptance checks passed. This delivers the independent gate on [TJS-753](/TJS/issues/TJS-753) for [TJS-751](/TJS/issues/TJS-751). Accepted V1 [TJS-421](/TJS/issues/TJS-421) remains closed.
+
+The state reviewed is compiled and locally executed. This is an agent review independent of the implementation work, using the same host, image and prepared dependency cache as the author. It is not a cold dependency rebuild, independent-platform reproducibility, external audit, node exploit demonstration, or release/security-readiness verdict. No implementation fixes, branch changes, public operations, spending or upstream contact occurred.
+
+The review started in run `de36d445-5f6f-44e6-9317-25cd9061cb92` and was delivered in continuation run `54a52b29-1734-469f-8835-f4d4ce944087`. The continuation preserved the existing work and processes. The runtime route recorded in the bridge is `gpt-6-astra`, effort `xhigh`; no subagents were used.
+
+| Assigned check | Independent observation | Disposition |
+| --- | --- | --- |
+| Raw VG-F1 and VG-F2, with positive controls | Two fresh executions each returned all 240 expected outcomes. Both full and membership APIs accepted the appended zero byte. The full depth-minus-one case aborted for 1, 4, 8 and 128 inputs; 2 inputs returned false. All valid controls passed. | Passed |
+| Minimal boundary hardening | Exact full/membership sizes; 1..128 inputs and 1..12 anchor layers before size arithmetic/narrowing; equal claimed/stored depth; equal pseudo-output/key-image counts; root decoding using that stored depth. Each run had 215 guarded calls: 20 valid controls and 195 clean false results, with no guarded abort or exception. | Passed |
+| Parser semantics and node claims | Inspected both pinned parsers and the node's pool, single-transaction and batch paths. Confirmed the documented caller trust contract and existing checked-path guards. No claim of exploitable-node reachability is justified by this reproducer. | Passed for source claims |
+| Pins, receipts, measurements and containment | Fresh archived runner rebuilt the C++ boundary target and ran it twice. Source, fixture, upstream, oxide, image and Rust pins reconciled. Fresh and committed author bundles passed the archived verifier and all nine refusal controls. Measurements match the author report. | Passed |
+| Additional adversarial probes | 68 reviewer checks passed: 63 malformed-input rejections, four valid-proof controls, and one complete 1,536-combination size-helper grid. | Passed |
+
+The archive was created with `git archive` from the exact candidate, SHA-256 `e0a7335917f8b97000ca432c8a26000f688a4716d53680e0e3f9ebacd38ba525`. Detached local Git metadata allowed the unchanged runner to read the candidate commit. Its objects were read through an alternate to the existing repository. The final report/evidence commit changes no `vanguard/` source relative to the implementation commit. The runner log records actual recompilation of both `boundary_tests.cpp` and `verify.cpp` and relinking, while upstream libraries and the Rust release cache were reused.
+
+The upstream pin is `e151643c5269c83bf24a83b2548e2493876026b2`; oxide is `31c26d96eaadbba910ffe3613ad8b4cf9c598a93`. The prepared checkout has only the expected test CMake injection among tracked changes. Its submodule state, oxide tracked files, Cargo.lock and toolchain passed the candidate runner's checks. The five fixture hashes match the accepted fixed pins. The image remains `sha256:10a15debf7142412a29cb4cd77fd1bdfa6081b24b94a867b3c19e62ec7061c3e`, with `rustc 1.93.0 (254b59607 2026-01-19)`.
+
+`vanguard/boundary/verify.cpp:10-15` establishes the shape bounds before the size helpers at lines 31 and 52. `verify.h:7-14` explicitly requires both TreeAnchor fields to come from trusted state. `verify.cpp:18-21` decodes the compressed root with that same depth. The upstream decoder at `src/fcmp_pp/curve_trees.cpp:1816-1826` chooses the curve by depth parity. C++ failures within decoding/verification become false. This does not make a Rust panic catchable or authenticate a fabricated anchor.
+
+At upstream `src/fcmp_pp/fcmp_pp_rust/src/lib.rs:1002`, the complete-proof size assertion is debug-only. The reads at lines 1023 and 1128 do not check the remaining bytes. Oxide `monero-oxide/ringct/fcmp++/src/lib.rs:209-220` and `crypto/fcmps/src/lib.rs:991-997` consume the expected object and allow further stream data. Treating that reader alone as a malformed-stream vulnerability would overstate the evidence. Complete-proof exactness belongs at its caller boundary, consistent with the upstream assembly/splitting and consensus-layout checks. Oxide `crypto/fcmps/src/lib.rs:749-754` explicitly documents the depth/root precondition; line 933 contains the observed panic. The 2-input false result is consistent with an earlier decoding rejection. It does not contradict the four observed aborts.
+
+The node-source conclusion has limited scope. `tx_verification_utils.cpp:287-310,826-831` enforces bounds and exact proof length. Pool admission at `tx_pool.cpp:254-270` performs non-input checks unless a trusted caller supplies the already-verified hard-fork version; the ordinary core caller uses the default zero, as documented in `tx_pool.h:128-141`. `blockchain.cpp:93-121,3898,3967` binds the claimed depth to database state before single-transaction verification. Batch root collection at `2787-2819` validates cache depth or obtains the database root; `tx_verification_utils.cpp:432-481,894` uses that depth for decoding and verification inputs. Non-input and batch checks in main-chain block processing are both guarded by the existing checkpoint fast path, while alternate-chain processing checks the supplied transactions. These are inspected source paths, not an exhaustive cache/reorg or live-node safety proof. The claimed-depth pair at `tx_verification_utils.cpp:713` would not establish trust without its earlier database check.
+
+The reviewer probes deliberately tested inputs absent from the author's fixed set: empty and concatenated proofs, 64-byte nonzero suffixes, exact-size zero/0xff proofs, mutations at several offsets, changed messages, malformed pseudo-outputs/key images and all four membership tuple fields, an identity key image, excess key images, and legal counts 3/127/128 with resized invalid proofs. They also changed both claimed and supplied anchor depth across 1..12 and resized the proof to the corresponding exact length, plus used a valid curve-2 root at depth 6. All returned false without an abort or exception. Changing only the stored depth also returned false. These probes challenge rejection after shape checks; they do not supply valid proofs at every tree depth. The original fixture parser and child-process observer were reused, with reviewer-authored cases and expectations. The candidate wrapper was compiled unchanged into this separate probe executable.
+
+| Measurement | Candidate build | Candidate run 1 | Candidate run 2 | Probe build | Probe run |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Wall seconds | 10.29 | 206.92 | 181.44 | 4.92 | 63.45 |
+| Cgroup peak bytes | 375279616 | 255451136 | 255590400 | 276582400 | 64335872 |
+| Exit | 0 | 0 | 0 | 0 | 0 |
+
+All cgroup OOM and OOM-kill counters were zero. Each build/run acquired the shared heavy-work lock nonblocking, required at least 5 GiB available memory/disk, used two CPUs and disabled network and image pulls. Builds were sequential under 4 GiB; execution was capped at 512 MiB. Probe compilation used read-only source/archive mounts and wrote only its own output directory. Per-child 45-second alarms and disabled core dumps applied. These warm measurements include fixture-process initialization and do not establish transaction throughput.
+
+Both fresh candidate result files equal the author's byte-for-byte, SHA-256 `cfe57d2d4334ccfcf9ac4bfc078cd604f6a4e90cb347fe1c05640a3ccf939208`. The rebuilt candidate binary also matches the author: `c824662a17a316053eeecb72d2086c67a93aa9343aff522cb2019cf141f50c71`, 17,463,624 bytes. The fresh reproduction manifest is `1de6bdfb6ecd7ae9d75937c82a729daaff9095f0da6b0090c84e24fba02827d7`. The probe result hash is `16166763ca364cfc3e122ddeb3b7aed3e6a99df0007d20bd47e272ea2410de18`, and its manifest is `c78c23c65eeba48e86da0d25aac938f81137b0df565903c79249667528302bd1`.
+
+Evidence is preserved under `research/evidence/vanguard-boundary-tjs753-2026-09-26/`: `reproduction/` holds the unchanged runner's receipts; `probes/` holds compiled reviewer checks and their receipts; `candidate-vanguard/` and `candidate-report.md` preserve reviewed bytes; `inspected-source.txt`, `inspected-source-sha256.json` and `source-provenance.json` preserve decisive pinned source evidence. Validation logs record verifier/refusal exits. The shared working-tree status remained unchanged from the review baseline, apart from this newly owned review directory already included in that baseline.
+
+The mandatory invocation from the exact archive was:
+
+```sh
+python3 -B vanguard/run-boundary.py --src <repo>/build/vanguard-src --out <repo>/research/evidence/vanguard-boundary-tjs753-2026-09-26/reproduction
+python3 -B vanguard/verify-boundary.py <repo>/research/evidence/vanguard-boundary-tjs753-2026-09-26/reproduction
+python3 -B vanguard/test-boundary-refusals.py <repo>/research/evidence/vanguard-boundary-tjs753-2026-09-26/reproduction
+```
+
+`run-reviewer-probes.py --candidate <exact-archive> --src <prepared-source> --out <new-directory>` reproduces the additional checks. Both runners preserve their exact container commands. Refusal-test scratch files used the run-owned scratch directory.
+
+No optional improvement is a condition of this acceptance. Additional valid depth fixtures and stronger externally observed build provenance would broaden future assurance. The receipt verifier remains a reconciliation tool: its stored command, binary and timing metadata do not independently attest execution. This review supplied a fresh local build/run observation within the requested same-host policy.
+
+The parent owner may proceed with the separately authorized runnable FCMP++/CARROT transaction and isolated node-admission slice. Spend authorization, range proof, value balance, valid/invalid transaction admission, sync, reorg/cache invalidation, restore/rescan/spend and workload performance remain later gates. None is accepted here. There is no release or mainnet authority in this verdict.
+
+Observed behavior: the complete-proof boundary rejects malformed shapes and root/depth mismatches before unsafe raw use, while valid controls still verify. The caller must keep TreeAnchor tied to trusted chain state; a public struct and a successful proof cannot provide that chain-state authentication themselves.

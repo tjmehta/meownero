@@ -1,0 +1,16 @@
+{"stage": "funded", "balance_atomic": 1044000000000000, "unlocked_atomic": 513000000000000, "height": 117}
+{"stage": "built_tx", "txid": "76bcc36d8a5bb76652bf5fc751a445fc9e40f4e70b5b2c48e56d0b946f3e4d7d", "fee_atomic": 649800000, "tx_bytes": 2166, "version": 2, "inputs": 2, "ring_size": 16, "outputs": 2, "rct_start_offset": 221, "rct_type": 6}
+{"case": "positive_control_ringct_accepted", "result": "PASS", "accepted": true, "daemon_status": "OK", "reason": "Not relayed", "rejection_flags": [], "entered_pool": true, "tip_unchanged": true}
+{"case": "nonringct_version1_downgrade", "result": "PASS", "accepted": false, "daemon_status": "Failed", "reason": "", "rejection_flags": [], "entered_pool": false, "tip_unchanged": true}
+{"case": "nonprivate_rct_type_null", "result": "PASS", "accepted": false, "daemon_status": "Failed", "reason": "", "rejection_flags": [], "entered_pool": false, "tip_unchanged": true}
+{"case": "invalid_clsag_signature_last_byte", "result": "PASS", "accepted": false, "daemon_status": "Failed", "reason": "", "rejection_flags": ["invalid_input"], "entered_pool": false, "tip_unchanged": true}
+{"case": "invalid_rct_proof_payload", "result": "PASS", "accepted": false, "daemon_status": "Failed", "reason": "", "rejection_flags": ["invalid_input"], "entered_pool": false, "tip_unchanged": true}
+{"case": "garbage_blob_parser", "result": "PASS", "accepted": false, "daemon_status": "Failed", "reason": "", "rejection_flags": [], "entered_pool": false, "tip_unchanged": true}
+{"case": "confirmed_tx_resubmission_no_double_credit", "result": "PASS", "accepted": false, "daemon_status": "OK", "reason": "Not relayed", "rejection_flags": [], "entered_pool": false, "tip_unchanged": true, "receiver_balance_atomic": 5000000000000, "no_inflation": true}
+{"case": "onchain_double_spend_rejected", "result": "PASS", "accepted": false, "daemon_status": "Failed", "reason": "", "rejection_flags": ["double_spend", "invalid_input"], "entered_pool": false, "tip_unchanged": true, "note": "un-refreshed sender reselected tx1 output -> same key image"}
+{"case": "valid_tx_accepted_after_rejections", "result": "PASS", "accepted": true, "daemon_status": "OK", "reason": "", "rejection_flags": [], "entered_pool": true, "tip_unchanged": true, "txid": "30909f3b1c0240795440e131fb029f585cb0d1c7e4fc729f36854dbaebaf81a4"}
+{
+  "stage": "summary",
+  "result": "PASS",
+  "cases": 9
+}

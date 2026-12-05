@@ -1,0 +1,39 @@
+
+#include "common.h"
+#include "crypto.h"
+#include "block_template.h"
+#include "mempool.h"
+#include "side_chain.h"
+#include "wallet.h"
+#include "pool_block.h"
+#include "params.h"
+#include "meownero.h"
+#include <cassert>
+#include <iostream>
+using namespace p2pool;
+int main() {
+    set_main_thread();thread_pool_init();init_crypto_cache();
+    PoolBlock::s_precalculatedSharesLock=new ReadWriteLock();
+    {
+        SideChain sidechain(nullptr,NetworkType::Mainnet);
+        BlockTemplate tpl(&sidechain,nullptr);
+        MinerData data{};
+        data.major_version=16;data.height=1;
+        assert(from_hex(meownero::GENESIS,64,data.prev_id));
+        data.seed_hash=data.prev_id;data.difficulty={1,0};data.median_weight=300000;
+        Mempool mempool;Params params;
+        params.m_miningWallet=Wallet("M9Lds8CcBgCJbqSiUvYfS3BfhEdxZmv8pDt25oW1LzxrZv9Uq6ARagiFViMGUE3gJk5VPWingCXVf1p2tyAy6SUeSLMMvfc");
+        assert(params.m_miningWallet.valid());
+        tpl.update(data,mempool,params);
+        assert(tpl.get_height()==1 && tpl.get_reward()==meownero::REWARD);
+        TxMempoolData tx;tx.id.h[0]=1;tx.weight=1500;tx.fee=MAX_OUTPUT_VALUE+1;
+        mempool.add(tx);data.height=2;
+        tpl.update(data,mempool,params);
+        assert(tpl.get_height()==1 && tpl.get_reward()==meownero::REWARD);
+        mempool.clear();tpl.update(data,mempool,params);
+        assert(tpl.get_height()==2 && tpl.get_reward()==meownero::REWARD);
+    }
+    delete PoolBlock::s_precalculatedSharesLock;
+    thread_pool_destroy();destroy_crypto_cache();
+    std::cout << "PASS: real template update, failed reward split, rollback under write lock, subsequent valid update\n";
+}
